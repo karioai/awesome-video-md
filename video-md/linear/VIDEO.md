@@ -2,9 +2,6 @@
 name: Linear
 spec: video.md/0.2
 summary: Greyscale and unhurried. Product panels float in near-black 3D space, the camera never stops drifting, focus picks out the one thing that's happening, and the product shows what it does without being explained.
-references:
-  - "Introducing Linear Releases (2026): https://www.youtube.com/watch?v=6dIwFoQ0eVg"
-  - "Linear Asks: https://www.youtube.com/watch?v=jZvZfBl3VOw"
 
 color:
   black: "#000000"
@@ -278,3 +275,7 @@ Linear's launch videos are 2:1 and its feature videos are 16:9. Titles, logo and
 **Prompt**
 
 > Read VIDEO.md and make a [launch | feature] video for [product], following `formats.[launch | feature]`. Core visual: [the product's main screen, with realistic content]. Show these moments, one per shot: [what the product does].
+
+---
+
+Source videos: [Introducing Linear Releases](https://www.youtube.com/watch?v=6dIwFoQ0eVg) (2026) · [Linear Asks](https://www.youtube.com/watch?v=jZvZfBl3VOw)

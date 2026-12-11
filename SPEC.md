@@ -39,7 +39,6 @@ All keys are optional except `name`, `spec`, `color`, `time`, `ease` and `format
 name: Acme
 spec: video.md/0.2
 summary: One line describing the video language.
-references: ["Video title: https://…"]
 
 color:            # named colours, referenced everywhere else by name
   black: "#000000"
@@ -99,6 +98,14 @@ Use these sections, in this order. They mirror DESIGN.md's nine, with time-based
 | 9 | **Agent Prompt Guide** | A quick token reference and a ready-to-use prompt. |
 
 Leave a section out rather than padding it.
+
+End the file with a rule and one line naming the brand videos the values were measured from:
+
+```markdown
+---
+
+Source videos: [Video title](https://…) (Mon YYYY) · [Video title](https://…) (Mon YYYY)
+```
 
 ## What a VIDEO.md must not contain
 
