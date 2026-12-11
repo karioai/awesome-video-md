@@ -2,12 +2,6 @@
 name: Vercel
 spec: video.md/0.2
 summary: White on pure black and nothing else. Lower-case mono typed with a blinking block cursor, small labels in hairline boxes, black-and-white footage broken up by fields of pixel glyphs, and a presenter who talks you through the product. Every video ends on a mark on black.
-references:
-  - "eve: AI agents without the plumbing (Aug 2026): https://www.youtube.com/watch?v=325V6ziaTmA"
-  - "Shopify and Vercel are rebuilding Hydrogen for faster storefronts (Aug 2026): https://www.youtube.com/watch?v=sKA_48hcj_k"
-  - "v0 for AI Apps | Demo (Jan 2026): https://www.youtube.com/watch?v=ey2XShILsx0"
-  - "Ship Week 2026 London (Jun 2026): https://www.youtube.com/watch?v=YbzBt--HSOE"
-  - "Ship 26 registration is now open (May 2026): https://www.youtube.com/watch?v=xTVNUkr8Td4"
 
 color:
   black: "#000000"
@@ -300,3 +294,7 @@ Both formats are 16:9.
 **Prompt**
 
 > Read VIDEO.md and make a [launch | event] video for [product], following `formats.[launch | event]`. The problem it removes: [the pieces people build by hand today]. What it is: [one sentence]. Its structure or main screen: [files, steps or the UI to show]. Command or URL for the end card: [text].
+
+---
+
+Source videos: [eve: AI agents without the plumbing](https://www.youtube.com/watch?v=325V6ziaTmA) (Aug 2026) · [Shopify and Vercel are rebuilding Hydrogen for faster storefronts](https://www.youtube.com/watch?v=sKA_48hcj_k) (Aug 2026) · [v0 for AI Apps | Demo](https://www.youtube.com/watch?v=ey2XShILsx0) (Jan 2026) · [Ship Week 2026 London](https://www.youtube.com/watch?v=YbzBt--HSOE) (Jun 2026) · [Ship 26 registration is now open](https://www.youtube.com/watch?v=xTVNUkr8Td4) (May 2026)
