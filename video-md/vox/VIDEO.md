@@ -10,6 +10,7 @@ color:
   ink-soft: "#807b77"              # the continuation of a statement; sources
   yellow: "#fbf201"                # name tags, keyword captions, lower-third rule
   highlight: "#fcfd00"             # highlighter on documents and headlines
+  sting-fringe: "#d6eb3e"          # misregistered edge on the sting as it builds
   credits-panel: "#282828"         # the end card's credits column
   credits-name: "#b4c9d1"          # names in the credits
   credits-role: "#e0e0e0"          # roles in the credits; the end wordmark
@@ -41,6 +42,7 @@ motion:
   tag_wipe_in_ms: 730              # a yellow name tag wipes in left to right, eased in-out (one traced)
   tag_wipe_out_ms: 500             # and wipes off the same way
   highlight_wipe_ms: [500, 870]    # a highlighter stroke across one line
+  sting_build_ms: 300             # the sting builds from slices, starting a beat after the cut (one traced)
   name_type_ms: 830                # lower-third name types on a letter a step; role rises under it
 
 time:                              # milliseconds
@@ -149,7 +151,7 @@ A single sentence, or a quote with the speaker's name and portrait, on paper.
 A scanned page or a news headline, with one line swept in highlighter.
 
 **G. Sting**
-The outlet's wordmark, large and white, centred over a footage shot for `time.sting_hold`, after the cold open (7 of 7).
+The outlet's wordmark, large and white, centred over a footage shot for `time.sting_hold`, after the cold open (7 of 7). It never pops on: a beat after the cut it builds from horizontal slices over about 0.3 s (`motion.sting_build_ms`), with a `color.sting-fringe` copy offset to its left that fades over about 0.8 s. It stays until the shot cuts away; the bug is hidden while it is on screen.
 
 **H. End card**
 A dark credits column (`layout.credits_panel_width`) right-aligned with roles in serif and names in bold sans caps, a thin white rule with yellow dots at each end on its edge, and the wordmark large on `color.black` to the right (`layout.end_mark`), held `time.end_card`.
