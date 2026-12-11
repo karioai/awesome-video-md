@@ -53,7 +53,7 @@ cursor_block:                      # typing cursor
 cursor_disc:                       # pointer in UI walkthroughs
   diameter: 0.13                   # fraction of frame height
   color: ink
-  softness: high
+  edge_feather: 0.15               # soft edge, as a fraction of the diameter
 
 message:
   scale_from: 0.88
@@ -89,21 +89,32 @@ camera:
     cut_at: [0.2, 0.6]             # fraction of the move shown before the cut
     ease: pullback
   depth_of_field:
-    aperture: 0.7                  # subtle: blur px per 100px of depth off the focus plane; the subject stays crisp
     focus: follows_event           # the focus plane sits on whatever is happening; everything else falls soft
+    max_blur: 0.004                # blur on the furthest panels, as a fraction of frame width; the subject stays crisp
     rack_ms: 700                   # focus moves on ease.travel
-    never_rack_to_empty: true      # the focus plane always has the subject on it
   locked_off: never
   roll_at_rest_deg: 0              # rows and columns run level; roll only drifts within camera.drift.roll_max_deg
 
 panels:                            # the product's UI, floating in 3D
   lean: back                       # top edge further from the camera than the bottom: the panel faces up at the viewer
   stack: up_right                  # each panel further back steps up and to the right
-  background_dim: 0.6              # opacity floor for content that isn't the event: still readable
+  bleed: full                      # the UI fills the frame and runs off every edge; no empty border
 
 legibility:
-  min_text_px: 24                  # smallest text on screen, at 1080 tall, after perspective
-  event_contrast: ink_on_surface   # the event is the brightest thing in frame
+  min_text: 0.022                  # smallest text on screen, as a fraction of frame height, after perspective
+
+sound:
+  music: "steady, focused electronic pulse that builds without a drop"
+  peak_at: 0.7                     # fraction of the video where the music peaks, then falls away under titles and logo
+  voiceover: none
+  sfx:
+    item_lands: soft tick
+    locks_in_place: soft drop
+    lights_up: light shimmer
+    typed_character: soft key-click
+    logo_cut: low, quiet hit
+  sfx_level: under_music           # effects sit below the music
+  whoosh: fast_moves_only          # drifts, pull-backs and long glides are silent
 
 layout:
   anchor: center                   # titles, logo and URL sit dead centre
@@ -159,14 +170,14 @@ Quiet machinery. Linear's videos are near-black, greyscale and unhurried. The pr
 
 - Launch videos are greyscale (`formats.launch.palette`). Colour appears only inside the product UI.
 - Feature videos frame the dark UI with a soft purple and teal glow bleeding in from the frame edges.
-- Light comes from contrast and focus: the active element is the brightest and sharpest thing in frame, and surrounding content sits back at `panels.background_dim`.
+- Light comes from contrast and focus: the active element is the brightest and sharpest thing in frame, and surrounding content sits back in grey.
 
 ## 3. Typography in Motion
 
 - **Titles** use `type.title`: uppercase monospace, centred, one line, capitals at `type.title.cap_height` of frame height. Plain titles use the smaller `type.title_plain`.
 - **Titles are typed, never animated.** A `cursor_block` appears alone for `time.cursor_lead`, then characters land every `time.char`. One empty cell (`cursor_block.gap`) sits between the text and the cursor. The whole line re-centres as it grows. Hold for `time.hold`, then the text clears in a single frame and the cursor stays.
 - The cursor is a solid block, taller than the capitals, and never blinks.
-- **UI text** inside panels uses `type.ui` and stays readable on screen: at least `legibility.min_text_px` after perspective.
+- **UI text** inside panels uses `type.ui` and stays readable on screen: at least `legibility.min_text` of frame height after perspective.
 - **End-card URL** uses `type.url`: uppercase mono, widely tracked, in `color.ink-soft`.
 
 ## 4. Motion & Easing
@@ -188,7 +199,8 @@ Linear motion for everything ambient; strong ease-outs and springs only for thin
 - **The camera never stops.** Every shot is either a constant-speed drift (`camera.drift`) or a long pull-back (`camera.pullback`) that is cut while still moving, somewhere in `camera.pullback.cut_at`.
 - **Panels lean back and face up** at the viewer (`panels.lean`): the top edge is further away than the bottom. They're turned slightly to one side, with rows and columns running level (`camera.roll_at_rest_deg`).
 - **Stacked panels step up and to the right** as they recede (`panels.stack`).
-- **Focus points.** The focus plane sits on whatever is happening and everything else falls gently soft (`camera.depth_of_field`). The blur is subtle: the subject is always crisp and nearby content stays readable. When the action moves, focus racks to it over `camera.depth_of_field.rack_ms` on `ease.travel`.
+- **Full bleed** (`panels.bleed`). The UI fills the whole frame and runs off every edge, in every shot, including at the end of a pull-back. There's never an empty black border around the product.
+- **Focus points.** The focus plane sits on whatever is happening and everything else falls gently soft, up to `camera.depth_of_field.max_blur` on the furthest panels. The subject is always crisp and nearby content stays readable. When the action moves, focus racks to it over `camera.depth_of_field.rack_ms` on `ease.travel`.
 
 ## 6. Scenes
 
@@ -196,10 +208,10 @@ Linear motion for everything ambient; strong ease-outs and springs only for thin
 Canvas `color.black`. The cursor appears, the line types on at `time.char`, holds for `time.hold`, clears in one frame. Each character gets a soft key-click.
 
 **B. Drift**
-The product's core visual in 3D, with focus on the part that's changing. The camera moves at `camera.drift.speed` with slight zoom and roll, at constant speed. Hard cut out on a beat.
+The product's core visual in 3D, full bleed, with focus on the part that's changing. The camera moves at `camera.drift.speed` with slight zoom and roll, at constant speed. Hard cut out on a beat.
 
 **C. Pull-back reveal**
-Start close on a detail. Pull back by `camera.pullback.zoom` with up to `camera.pullback.roll_max_deg` of roll on `ease.pullback`. Cut while it's still moving.
+Start close on a detail. Pull back by `camera.pullback.zoom`, still full bleed at the end of the move, with up to `camera.pullback.roll_max_deg` of roll on `ease.pullback`. Cut while it's still moving.
 
 **D. Title hand-over**
 A plain title cuts in on black, holds about 1s, then fades out over `time.title_fade` while scene C starts underneath.
@@ -211,7 +223,7 @@ The `cursor_disc` enters from the frame edge and settles on a control over `time
 Messages appear one by one in the centre, each fading in over `time.message_in` while scaling up from `message.scale_from`. The stack shifts up on `ease.stack`. The pace accelerates until the screen is a wall of messages, then fade to black.
 
 **G. End card**
-- **Launch:** `time.black_before_logo` of black, then the logo cuts in at `layout.logo_width`, centred, and holds.
+- **Launch:** `time.black_before_logo` of black, then the logo cuts in on a single frame at `layout.logo_width`, centred, and holds to the end. No animation: no build, fade, scale or glow. A low, quiet hit can land on the cut.
 - **Feature:** the navy gradient with the URL in `type.url`, centred. Hold, then fade out over `time.end_fade`.
 
 ## 7. Do's and Don'ts
@@ -228,28 +240,29 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Move the camera over a still graphic.
 - Add captions or labels to explain what's happening.
 - Tilt panels so they face down, or roll the camera so rows slope.
+- Shrink the product to a panel floating in an empty frame. Every shot is full bleed.
 - Blur at random or so hard that nothing is sharp; never let the active element fall out of focus or let overlapping layers ghost text.
-- Dim surrounding content so far it turns to grey mush.
 - Blink the cursor, or animate title text any way other than typing.
 - Ease fades, or let the camera come to rest on screen.
 - Add colour or gradients to the launch video.
+- Animate the logo in, or add a sting with a flare or swell.
+- Add sound effects that don't match a moment on screen.
 - Use Linear's logo, wordmark, product UI or Asks mark.
 
 ## 8. Formats & Aspect Ratios
 
-**Launch video** (`formats.launch`): 2:1 at 60fps, about 30s. Shots of `formats.launch.shot_s`, hard cuts on the beat. A close drift on the product, a run of product moments in drifts and pull-backs, typed product name and call to action (scene A), then the logo (scene G).
+**Launch video** (`formats.launch`): 2:1 at 60fps, about 30s. Shots of `formats.launch.shot_s`, hard cuts on the beat. A close drift on the product, a run of product moments in drifts and pull-backs (one per shot), optionally a typed product name and call to action (scene A), then the logo (scene G).
 
-**Feature video** (`formats.feature`): 16:9 at 60fps, 60–120s. Opens on the problem (scene F), shows the product mark, then walks through the UI with cursor beats (scene E) in long continuous sequences of `formats.feature.sequence_s`, joined by camera moves. Ends on the URL card (scene G).
+**Feature video** (`formats.feature`): 16:9 at 60fps, 60–120s. Opens on the problem (scene F), shows the product's mark drifting in 3D for about 5s (scene B), then walks through the UI with cursor beats (scene E) in long continuous sequences of `formats.feature.sequence_s`, joined by camera moves. Ends on the URL card (scene G).
 
-**Sound**
-- Launch: minimal electronic at about `formats.launch.tempo_bpm`, building to a peak about 70% of the way through, then falling away under the titles and logo. No voiceover. Mixed quiet, at `formats.launch.loudness_lufs`.
+**Sound** (`sound`)
+- Launch: the music builds to a peak at `sound.peak_at` of the way through, then falls away under the titles and logo. No voiceover. Mixed quiet, at `formats.launch.loudness_lufs`, around `formats.launch.tempo_bpm`.
 - Feature: a steady bed at about `formats.feature.tempo_bpm`, at `formats.feature.loudness_lufs`.
-- Cuts land on the beat; typed characters get a soft key-click.
+- Cuts land on the beat.
+- Sound effects are sparse and sit under the music. Each marks one moment on screen (`sound.sfx`). Drifts, pull-backs and long glides stay silent (`sound.whoosh`).
 
-**Other aspect ratios**
-- **16:9 launch:** keep everything centred; size titles by `type.title.cap_height` against the new frame height.
-- **9:16:** size titles by width (a 12-character line fills about 80% of the frame width) and break longer titles onto two centred lines typed one after the other. Keep panels larger in frame so UI text stays readable.
-- **1:1:** treat as 16:9 with a centre crop; drop titles longer than 16 characters.
+**Aspect ratios**
+Linear's launch videos are 2:1 and its feature videos are 16:9. Titles, logo and URL stay centred; title size is set by `type.title.cap_height` against frame height.
 
 ## 9. Agent Prompt Guide
 
@@ -257,8 +270,10 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Near-black space `#050505`, panels `#121212`, lines `#939393`, ink `#fcfcfc`
 - Titles: uppercase JetBrains Mono, typed at 90ms per character, solid non-blinking block cursor
 - Ambient motion linear; settling `cubic-bezier(0.27, 0.99, 0, 1)`; pull-back `cubic-bezier(0.29, 0.23, 0.13, 1)`
-- Camera always drifting or pulling back; panels lean back and face up; subtle focus on the active element
+- Camera always drifting or pulling back; panels lean back and face up, full bleed; subtle focus on the active element
 - Hard cuts on the beat; 2:1 at 60fps for launch videos
+- End card: 300ms of black, then the logo cuts in on one frame and holds
+- Sound: a steady pulse that builds without a drop; sparse, quiet effects on moments; no whooshes on slow moves
 
 **Prompt**
 
