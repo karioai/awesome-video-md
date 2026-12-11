@@ -148,7 +148,7 @@ One or two white lines arriving a line at a time with the accent flash, held `ti
 
 **B. Working canvas**
 Several frames on `color.canvas`, and named multiplayer cursors working on them. The view pulls back as the shot goes on (`motion.canvas_pullback`).
-- **The cursor:** a solid arrowhead in the person's colour (`color.cursor-*`) with a white outline and a soft shadow. It points the way it is travelling, and its name chip (`layout.chip_height`, white text, black on yellow) trails behind it with a slight lag.
+- **The cursor:** a solid arrowhead in the person's colour (`color.cursor-*`) with a white outline and a soft shadow, and its name chip (`layout.chip_height`, white text, black on yellow) fixed just under it. Arrow and chip move as one. Each person's arrowhead keeps its own angle. Cursors live on the canvas, so they shrink with it as the view pulls back.
 - **How they move:** hand-animated on twos. A cursor makes a small curl over what it's working on, then swoops to the next target, fastest mid-flight (`motion.cursor_swoop`), and eases in to settle.
 - **What they do:** every arrival changes the canvas. A frame gets a `color.selection` outline, a frame is duplicated into a variant beside it, an image or a layout swaps, a new frame appears. Cursors never just drift past.
 
@@ -200,7 +200,7 @@ These references are 16:9. Titles and the logo stay centred; title size is set a
 **Quick reference**
 - Animate on twos (12 steps a second at 24fps); hard cuts every 1 to 2 seconds
 - Titles: white, centred, one or two lines on black; each new line flashes `#f9fc5d` for 3 frames
-- Product on a `#dedede` canvas or white; named cursors (solid arrowheads, chips trailing) swoop to frames and change them, while the view pulls back
+- Product on a `#dedede` canvas or white; named cursors (solid arrowheads with the name chip fixed under them) swoop to frames and change them, while the view pulls back
 - End: tagline on black, a stepped collage of code tokens and coloured blocks, the logo alone on black
 - Music only, about 129 bpm, loud
 
