@@ -39,7 +39,7 @@ Full format: **[SPEC.md](SPEC.md)**
 
 | | Style | Feel |
 |---|---|---|
-| <img src="video-md/linear/preview.gif" width="240"> | **[Linear](video-md/linear/VIDEO.md)** | Greyscale and unhurried. Product panels floating in 3D, a camera that never stops, focus that points, and a product that shows what it does without captions. |
+| <img src="video-md/linear/preview.gif" width="240"> | **[Linear](video-md/linear/VIDEO.md)**<br>[Remix in Kario →](https://www.karioai.com/app/new?q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Linear%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Flinear%2FVIDEO.md%0A%0AMy%20product%3A%20) | Greyscale and unhurried. Product panels floating in 3D, a camera that never stops, focus that points, and a product that shows what it does without captions. |
 
 **Coming next:** Vercel · Stripe · Apple keynote · Notion · Figma · Raycast · Arc · Framer · Supabase · Anthropic · OpenAI · Cursor
 [Request one →](../../issues/new?template=request.yml)
@@ -73,10 +73,9 @@ Each folder contains:
 
 ### With Kario (one click)
 
-Open any style in [Kario](https://karioai.com), describe your product, and get an editable motion-graphics video in that style. Every scene, layer and keyframe stays editable.
+Click **Remix in Kario** on any style. Kario opens with the prompt and that style's VIDEO.md already filled in; add a line about your product and send. You get an editable motion-graphics video in that style. Every scene, layer and keyframe stays editable.
 
-<!-- Replace with a real deep link once available -->
-**[▶ Remix the Linear style in Kario](https://karioai.com)**
+**[▶ Remix the Linear style in Kario](https://www.karioai.com/app/new?q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Linear%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Flinear%2FVIDEO.md%0A%0AMy%20product%3A%20)**
 
 ### With any agent
 
