@@ -1,0 +1,7 @@
+refs/
+frames/
+*.mp4
+*.mov
+*.webm
+!video-md/*/preview.mp4
+__pycache__/
