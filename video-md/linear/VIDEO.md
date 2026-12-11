@@ -188,6 +188,7 @@ Linear motion for everything ambient; strong ease-outs and springs only for thin
 - **The camera never stops.** Every shot is either a constant-speed drift (`camera.drift`) or a long pull-back (`camera.pullback`) that is cut while still moving, somewhere in `camera.pullback.cut_at`.
 - **Panels lean back and face up** at the viewer (`panels.lean`): the top edge is further away than the bottom. They're turned slightly to one side, with rows and columns running level (`camera.roll_at_rest_deg`).
 - **Stacked panels step up and to the right** as they recede (`panels.stack`).
+- **The UI fills the frame.** Panels are framed close and run off the edges; there's no empty black border around the product.
 - **Focus points.** The focus plane sits on whatever is happening and everything else falls gently soft (`camera.depth_of_field`). The blur is subtle: the subject is always crisp and nearby content stays readable. When the action moves, focus racks to it over `camera.depth_of_field.rack_ms` on `ease.travel`.
 
 ## 6. Scenes
@@ -228,6 +229,7 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Move the camera over a still graphic.
 - Add captions or labels to explain what's happening.
 - Tilt panels so they face down, or roll the camera so rows slope.
+- Shrink the product to a small panel floating in the middle of an empty frame.
 - Blur at random or so hard that nothing is sharp; never let the active element fall out of focus or let overlapping layers ghost text.
 - Dim surrounding content so far it turns to grey mush.
 - Blink the cursor, or animate title text any way other than typing.
