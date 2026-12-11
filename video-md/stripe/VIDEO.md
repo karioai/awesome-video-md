@@ -187,7 +187,7 @@ Confident, bright and very polished. A Stripe reel is a sentence told in pieces:
 - Gradients run left to right in type and diagonally on cards.
 - Only one or two words in a phrase take `gradient.text`; the rest stay `color.ink`.
 - The glow sits behind the top of the frame and fades into `color.night` by about a third of the way down.
-- UI keeps its own colours (orange and violet toggles, flags, logos), sitting on frosted white cards (`card`).
+- UI draws from the same palette: buttons and toggles in coral, periwinkle or `gradient.text`, text in `color.night` (secondary text at 60%), on frosted white cards (`card`). The only other colours are real flags and third-party logos inside the product.
 
 ## 3. Typography in Motion
 
@@ -268,6 +268,7 @@ Fast cuts of the venue, stage and crowd on the beat (`formats.event.shot_s`), th
 - Move the camera.
 - Use a dark UI on a dark background; product cards are light and frosted.
 - Let type sit completely still during a hold.
+- Bring in colours outside the palette, such as a green "success" state or a separate grey.
 - Use Stripe's logo, wordmark, gradients artwork or product UI.
 
 ## 8. Formats & Aspect Ratios
