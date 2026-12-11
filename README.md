@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/VIDEO.md%20count-3-6e56cf" alt="VIDEO.md count">
+  <img src="https://img.shields.io/badge/VIDEO.md%20count-5-6e56cf" alt="VIDEO.md count">
   <img src="https://img.shields.io/github/last-commit/karioai/awesome-video-md?label=last%20update" alt="Last update">
 </p>
 
@@ -35,6 +35,7 @@ Format: [SPEC.md](SPEC.md)
 | <img src="video-md/linear/preview.gif" width="240"> | **[Linear](video-md/linear/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Linear%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Flinear%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/vercel/preview.gif" width="240"> | **[Vercel](video-md/vercel/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Vercel%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fvercel%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/stripe/preview.gif" width="240"> | **[Stripe](video-md/stripe/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Stripe%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fstripe%2FVIDEO.md%0A%0AMy%20product%3A%20) |
+| <img src="video-md/notion/preview.gif" width="240"> | **[Notion](video-md/notion/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Notion%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fnotion%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 
 [Request a style](../../issues/new?template=request.yml)
 
