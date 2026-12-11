@@ -47,7 +47,7 @@ time:                              # milliseconds
   char: [10, 60]
   line_shift: 420                  # earlier lines move up as a new one arrives
   pop: 100                         # faces, chips and badges appearing beside a line
-  lockup_build: 670                # mark alone to the full lockup
+  lockup_build: 670                # mark alone to the full lockup (4 of 5 measured)
   lockup_hold: [1500, 5030]        # median ~2800; the video ends on it
 
 ease:
@@ -136,7 +136,7 @@ Friendly, quick and plain-spoken. A Notion video feels like someone thinking out
 | Earlier lines shifting up | `ease.shift` | `time.line_shift` |
 | Faces, chips, badges appearing | scale up from small | `time.pop` |
 | Cursor blink | hard on and off | `cursor_bar.blink_ms` |
-| Mark to lockup | the mark slides left as the wordmark appears | `time.lockup_build` |
+| Mark to lockup | the mark slides left as the wordmark fades or types in | `time.lockup_build` |
 | Shot to shot | hard cut | 1 frame |
 
 Movement is quick and small. Things land fast and hold still; the motion comes from the next thing arriving, not from drift.
@@ -173,7 +173,7 @@ A shape turns into the next element: dots into a pill, a pill into a chip.
 A host at a desk in a warm room, talking to camera, with full-screen cutaways to scenes D and E. Explainer format only.
 
 **H. End**
-Optionally a typed call to action ("Get started at …", 2 of 6). Then the mark alone, centred on the ground (`layout.mark_height`), and the wordmark appearing beside it as the mark slides left over `time.lockup_build`, to a lockup `layout.lockup_width` wide. It holds for `time.lockup_hold` and the video ends on it.
+Optionally a typed call to action ("Get started at …", 2 of 6). Then the mark alone, centred on the ground (`layout.mark_height`), and the wordmark appearing beside it as the mark slides left over `time.lockup_build`. The wordmark fades in, or types in letter by letter like a headline (1 of 6), or follows a brief sound waveform beside the mark (1 of 6). The lockup ends up `layout.lockup_width` wide. It holds for `time.lockup_hold` and the video ends on it.
 
 ## 7. Do's and Don'ts
 
@@ -188,7 +188,7 @@ Optionally a typed call to action ("Get started at …", 2 of 6). Then the mark 
 **Don't**
 - Fade or slide headlines in; type them.
 - Add gradients, glows or 3D to the ground or the type.
-- Hold a static frame with nothing arriving.
+- Hold a still shot for long: outside the end card, shots last `formats.launch.shot_s` and a holding headline keeps its cursor blinking.
 - Use Notion's logo, characters, illustrations or product UI.
 
 ## 8. Formats & Aspect Ratios
