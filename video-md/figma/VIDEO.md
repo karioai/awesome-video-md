@@ -14,6 +14,8 @@ color:
   cursor-green: "#14ac5c"
   cursor-blue: "#0074ea"
   cursor-coral: "#f76854"
+  cursor-yellow: "#fecb28"         # takes black text on its chip
+  selection: "#2b96f2"             # outline on a frame or layer someone is working on
   glitch-paper: "#e6e5dd"          # the end collage's blocks...
   glitch-lavender: "#c2b9fb"
   glitch-red: "#fb4138"
@@ -45,6 +47,8 @@ motion:
   line_stagger_ms: 167             # a title's second line arrives 4 frames after the first
   accent_flash_ms: 125             # a new line shows in the accent colour for 3 frames, then turns white
   exit_rise: [0.03, 0.04]          # a title can drift up this far (fraction of frame height) in its last ~170ms
+  cursor_swoop: 0.065              # a cursor's fastest travel per step (1/12 s), fraction of frame height
+  canvas_pullback: [0.30, 0.58]    # a working-canvas shot ends at this scale of where it began, over 4-12s (4 shots)
 
 time:                              # milliseconds
   title_hold: [1300, 2200]
@@ -53,7 +57,7 @@ time:                              # milliseconds
   logo_hold: [1400, 2600]          # median ~1500
 
 layout:
-  chip_height: [0.037, 0.054]      # cursor name chip, fraction of frame height, in wide canvas shots
+  chip_height: [0.037, 0.063]      # cursor name chip, fraction of frame height, in wide canvas shots
   logo_height: [0.18, 0.23]        # the end logo, fraction of frame height, centred
 
 sound:
@@ -88,7 +92,7 @@ Values in `code` refer to the tokens above.
 
 ## 1. Atmosphere
 
-Busy, collaborative and quick. A Figma launch spot feels like a full room working on one file: cursors with names drifting across frames, prompts being typed, things snapping into place. It moves on twos, a hand-made stepped rhythm rather than smooth tweens. The grounds stay neutral (black, white, a pale grey canvas); the colour is in the work and the people. Short white titles on black punctuate it, and it always ends the same way: a tagline, a burst of code and colour, the logo.
+Busy, collaborative and quick. A Figma launch spot feels like a full room working on one file: named cursors swooping to frames and changing them, prompts being typed, things snapping into place. It moves on twos, a hand-made stepped rhythm rather than smooth tweens. The grounds stay neutral (black, white, a pale grey canvas); the colour is in the work and the people. Short white titles on black punctuate it, and it always ends the same way: a tagline, a burst of code and colour, the logo.
 
 ## 2. Colour & Light
 
@@ -98,7 +102,8 @@ Busy, collaborative and quick. A Figma launch spot feels like a full room workin
 | `color.canvas` / `color.canvas-dark` | #dedede / #969696 | The canvas the product sits on |
 | `color.accent-yellow` | #f9fc5d | A new title line on black, for a few frames |
 | `color.accent-blue` | #0079ff | The same on light grounds |
-| `color.cursor-pink` / `-green` / `-blue` / `-coral` | #ff22bc / #14ac5c / #0074ea / #f76854 | Multiplayer cursors and name chips |
+| `color.cursor-pink` / `-green` / `-blue` / `-coral` / `-yellow` | #ff22bc / #14ac5c / #0074ea / #f76854 / #fecb28 | Multiplayer cursors and name chips |
+| `color.selection` | #2b96f2 | Selection outlines on what a cursor is working on |
 | `color.glitch-*` | #e6e5dd, #c2b9fb, #fb4138, #03b0fc, #66fc7e, #834df6, #711b1a | The end collage |
 
 - **Grounds are neutral.** Black for titles and the end, white or the pale canvas grey for the product. Across the six launch spots, a neutral grey or black is behind 97% of the measured shot time; the rest is pale cream or pale blue.
@@ -133,15 +138,19 @@ Busy, collaborative and quick. A Figma launch spot feels like a full room workin
 
 - **Flat and frontal.** The canvas is seen straight on; frames and windows never tilt (the 3D showcase is the exception).
 - **Wide, then close.** Wide canvas shots show several frames and cursors at once (`layout.chip_height`); close-ups crop into one prompt box or button, where the black pointer is very large.
-- **People are present as cursors.** Named cursors in `color.cursor-*` move, click and leave comments; their chips sit just below and right of the arrow.
+- **People are present as cursors, and the cursors do the work.** See 6.B.
+- **The working canvas pulls back.** A long canvas shot slowly zooms out (`motion.canvas_pullback`) as more frames and more collaborators fill it.
 
 ## 6. Scenes
 
 **A. Title on black**
 One or two white lines arriving a line at a time with the accent flash, held `time.title_hold`, drifting up out.
 
-**B. Canvas, wide**
-Several frames on `color.canvas` with named multiplayer cursors moving between them.
+**B. Working canvas**
+Several frames on `color.canvas`, and named multiplayer cursors working on them. The view pulls back as the shot goes on (`motion.canvas_pullback`).
+- **The cursor:** a solid arrowhead in the person's colour (`color.cursor-*`) with a white outline and a soft shadow. It points the way it is travelling, and its name chip (`layout.chip_height`, white text, black on yellow) trails behind it with a slight lag.
+- **How they move:** hand-animated on twos. A cursor makes a small curl over what it's working on, then swoops to the next target, fastest mid-flight (`motion.cursor_swoop`), and eases in to settle.
+- **What they do:** every arrival changes the canvas. A frame gets a `color.selection` outline, a frame is duplicated into a variant beside it, an image or a layout swaps, a new frame appears. Cursors never just drift past.
 
 **C. Close-up action**
 A crop into one control: a prompt typed and sent, a button clicked by a large pointer, a toggle switched.
@@ -161,13 +170,14 @@ A tagline on black (`time.tagline_hold`), the stepped collage (`time.collage`), 
 - Animate on twos.
 - Keep grounds black, white or canvas grey, and let the work and the cursors bring the colour.
 - Bring titles in a line at a time, each new line flashing the accent.
-- Show people as named cursors working at once.
+- Show people as named cursors, and make every cursor's arrival change something on the canvas.
 - End on tagline, collage, logo.
 
 **Don't**
 - Use smooth 60fps tweens or long eases.
 - Put colour or gradients on the ground.
 - Hold any shot long; cut fast.
+- Let cursors wander without doing anything.
 - Use Figma's logo, product UI, typeface or cursor names.
 
 ## 8. Formats & Aspect Ratios
@@ -190,7 +200,7 @@ These references are 16:9. Titles and the logo stay centred; title size is set a
 **Quick reference**
 - Animate on twos (12 steps a second at 24fps); hard cuts every 1 to 2 seconds
 - Titles: white, centred, one or two lines on black; each new line flashes `#f9fc5d` for 3 frames
-- Product on a `#dedede` canvas or white, with named multiplayer cursors in pink, green, blue and coral
+- Product on a `#dedede` canvas or white; named cursors (solid arrowheads, chips trailing) swoop to frames and change them, while the view pulls back
 - End: tagline on black, a stepped collage of code tokens and coloured blocks, the logo alone on black
 - Music only, about 129 bpm, loud
 
