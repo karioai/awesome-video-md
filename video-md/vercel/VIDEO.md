@@ -40,6 +40,9 @@ type:
   label:
     inherits: line
     cap_height: 0.026
+  label_large:
+    inherits: line
+    cap_height: 0.05               # a single label filling the middle of the frame
   lower_third:
     family: "Geist"
     substitute: "Inter"
@@ -50,7 +53,7 @@ type:
 
 cursor_block:
   width: 1ch
-  height: 1.35em                   # from above the caps to below the baseline
+  height: 1.35em                   # 1.5 x cap height, from just above the caps to below the baseline
   color: ink
   blink_period_ms: [500, 950]      # half on, half off
 
@@ -181,7 +184,7 @@ Black, white and very little else. A Vercel video looks like a terminal that lea
 | `color.line` | #737373 | Borders on label boxes |
 
 - Graphics are white on black and nothing else. Colour only enters through footage and screen recordings.
-- Teaser footage is black and white with high contrast (`footage.teaser`). People on camera, in interviews, presenter shots and event recaps, are filmed in dark, low-key rooms and keep their own colour (`footage.people`).
+- Teaser footage is black and white with high contrast (`footage.teaser`). People on camera, in interviews, presenter shots and event recaps, are shot in dark, low-key rooms and keep their own colour (`footage.people`).
 - Emphasis comes from brightness: the line that matters is white, everything before it steps down to `color.dim`, then `color.dim-far`.
 - There's no lighting, glow, gradient or shadow.
 
@@ -222,7 +225,7 @@ Motion is quick and stops dead. Things arrive in a few frames, then hold still. 
 The presenter talks to camera, full frame, in a dark room. Their name and role appear in a lower third (`presenter.lower_third`). Within seconds it cuts to black, with the presenter now in the corner window (`presenter.pip`).
 
 **B. Label run**
-One `type.label` in a `label_box` fills the middle of the frame. It's replaced by the next every `time.label_swap` while a counter underneath ticks up. Then every label appears at once, small, in a grid, and a `type.statement` with the final count lands under it.
+One `type.label_large` in a `label_box` fills the middle of the frame. It's replaced by the next every `time.label_swap` while a counter underneath ticks up. Then every label appears at once, small, in a grid, and a `type.statement` with the final count lands under it.
 
 **C. The brief**
 A small mono heading, then a sans title, then short lines that blur in one at a time (`time.enter`), each pushing the one before it to `color.dim`.
