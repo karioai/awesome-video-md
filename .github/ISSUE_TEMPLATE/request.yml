@@ -1,0 +1,24 @@
+name: Request a VIDEO.md
+description: Ask for a brand's video style to be added
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: input
+    id: brand
+    attributes:
+      label: Brand or style
+      placeholder: e.g. Raycast
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 2-3 public videos that show the style
+      description: Links to launch videos, feature reels or keynote openers.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes this style worth capturing?
+      placeholder: Pacing, type animation, camera, sound...
