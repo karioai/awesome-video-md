@@ -2,13 +2,6 @@
 name: Stripe
 spec: video.md/0.2
 summary: Kinetic type on deep aubergine. Short phrases land one word at a time in a clean sans, the key words filled with violet, pink and peach gradients, cut hard on the beat between full-bleed gradient cards and crisp product UI. Soft glows bloom from the top of the frame, and everything keeps easing slowly away after it lands.
-references:
-  - "Tune in to Stripe Sessions 2026 (Apr 2026): https://www.youtube.com/watch?v=FWUG84JLQ8M"
-  - "Stripe Sessions 2026 keynote in 12 minutes (2026): https://www.youtube.com/watch?v=8F4XyWYqZi8"
-  - "DEMO: Workflows (May 2025): https://www.youtube.com/watch?v=sH9I_4tuhnI"
-  - "DEMO: Global payouts (May 2025): https://www.youtube.com/watch?v=ZSLx-lJGXeE"
-  - "Stripe Sessions 2024 | Payments updates (Apr 2024): https://www.youtube.com/watch?v=7CjdgmJEkys"
-  - "Stripe Sessions 2024 | Recap of 50+ product updates (Apr 2024): https://www.youtube.com/watch?v=TPCh7oxG1f4"
 
 color:
   night: "#211935"                 # reel background
@@ -302,3 +295,7 @@ All formats are 16:9.
 **Prompt**
 
 > Read VIDEO.md and make a [reel | demo | event] video for [product], following `formats.[reel | demo | event]`. The story as short phrases: [3–6 phrases, key words marked]. The product moment after each phrase: [the UI to show]. Product names for the roll call: [names].
+
+---
+
+Source videos: [Tune in to Stripe Sessions 2026](https://www.youtube.com/watch?v=FWUG84JLQ8M) (Apr 2026) · [Stripe Sessions 2026 keynote in 12 minutes](https://www.youtube.com/watch?v=8F4XyWYqZi8) (2026) · [DEMO: Workflows](https://www.youtube.com/watch?v=sH9I_4tuhnI) (May 2025) · [DEMO: Global payouts](https://www.youtube.com/watch?v=ZSLx-lJGXeE) (May 2025) · [Stripe Sessions 2024 | Payments updates](https://www.youtube.com/watch?v=7CjdgmJEkys) (Apr 2024) · [Stripe Sessions 2024 | Recap of 50+ product updates](https://www.youtube.com/watch?v=TPCh7oxG1f4) (Apr 2024)
