@@ -93,6 +93,8 @@ camera:
     zoom: [1.5, 2.3]
     duration_ms: 900
     ease: punch
+    pivot: fixed                   # the frame scales about one point; it doesn't pan
+    motion_blur: heavy             # the screen smears while it moves, sharp again on landing
   pull:
     zoom: 0.5
     duration_ms: 730
@@ -211,7 +213,7 @@ Motion is quick and stops dead. Things arrive in a few frames, then hold still. 
 ## 5. Camera & Depth
 
 - **Flat.** Graphics face the camera square on. There's no tilt, perspective or depth of field.
-- **Punch in on screens.** On a screen recording, the camera pushes in by `camera.punch.zoom` onto the line or button being talked about, holds still while it's explained, then pulls back out (`camera.pull`). Between moves it's locked off (`camera.between_moves`).
+- **Punch in on screens.** On a screen recording, the camera pushes in by `camera.punch.zoom` onto the line or button being talked about, scaling about one fixed point (`camera.punch.pivot`) and smearing with motion blur until it lands (`camera.punch.motion_blur`). It holds still while it's explained, then pulls back out (`camera.pull`). Between moves it's locked off (`camera.between_moves`).
 - **Event footage drifts** at a constant `camera.event_drift.speed` until the cut.
 
 ## 6. Scenes
@@ -258,6 +260,7 @@ The install command or URL types on in `type.command` and the cursor blinks. Cut
 - Add glows, gradients, shadows or lighting.
 - Use a thin line cursor, or ease the typing.
 - Tilt the camera or add depth of field.
+- Pan during a punch-in, or punch in without motion blur.
 - Animate the logo.
 - Add sounds to typing.
 - Use Vercel's logo, wordmark, footage or product UI.
@@ -283,7 +286,7 @@ Both formats are 16:9.
 - Type: Geist Mono (or JetBrains Mono) lower case for typed lines and labels; Geist (or Inter) for statements
 - Solid block cursor, 1ch wide, blinking; typing at one character per frame
 - Entrances in about 170ms on `cubic-bezier(0.15, 1, 0.15, 1)`; old lines dim instead of leaving
-- Camera only punches in on screens: `cubic-bezier(0.22, 1, 0.36, 1)` over 900ms, then back out
+- Camera only punches in on screens: about one fixed point, motion-blurred, `cubic-bezier(0.22, 1, 0.36, 1)` over 900ms, then back out
 - Pixel-glyph fields over black-and-white footage in event videos
 - End: typed command, black, mark cut in, URL under it, hold, black
 
