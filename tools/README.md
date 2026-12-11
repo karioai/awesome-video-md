@@ -101,10 +101,4 @@ Tested on synthetic videos with known curves, compressed like web video:
 
 ## 7. Record it
 
-Measure at least **5 headline enters, 2 camera moves, 2 transitions and the cut rhythm of 2 videos** per brand. Put the medians in the tokens, and put your raw results in a `MEASUREMENTS.md` next to the VIDEO.md:
-
-```
-| Video | Time | Element | prop | ms | cubic-bezier | nearest |
-|---|---|---|---|---|---|---|
-| Introducing Linear Releases | 0:12.2 | headline | y | 722 | (0.168, 0.939, 0.307, 1) | expo-out |
-```
+Measure at least **5 headline enters, 2 camera moves, 2 transitions and the cut rhythm of 2 videos** per brand, and put the medians in the VIDEO.md tokens.
