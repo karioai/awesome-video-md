@@ -72,7 +72,8 @@ camera:
   still: never                     # the product is always turning, rising or easing back
 
 product:
-  ground: [black, light]           # one ground per video, kept throughout
+  ground: [black, light]           # one main ground per video
+  other_ground_share: [0.06, 0.14] # light-ground videos cut to black this share of the time; black-ground videos stay black
   framing: centred hero, fills a third to a half of the frame, soft contact shadow on the light ground
   macro: true                      # tight details (a lens, a port, a hinge) between wide hero shots
   screens: full colour             # the product's screen shows real, colourful content
@@ -87,7 +88,8 @@ legibility:
 
 sound:
   voiceover: none
-  music: "one produced track, building from a quiet open to a full mix"
+  music: "one produced track"
+  open_below_db: [7, 10]           # in 4 of 6, the first 5s sit this far below the middle of the video; the other 2 open at full level
   tempo_bpm: [85, 125]
   loudness_lufs: [-16, -15]
   true_peak_dbfs: [-2.0, -1.3]
@@ -126,7 +128,7 @@ Confident and spare. Each shot says one thing, either by showing the product or 
 | `gradient.accent` | #6383ff → #4827c7 → #3a2e85 | Measured accent from a tablet video |
 | `color.accent-teal` + `color.glow-teal` | #a9dadc on #071316 | Measured accent from a laptop video |
 
-- A video picks one ground and keeps it (`product.ground`). Black for the products positioned as professional, soft white for the rest.
+- A video has one main ground (`product.ground`): black for the products positioned as professional, soft white for the rest. Black-ground videos stay black. Light-ground videos cut to black for `product.other_ground_share` of their running time, always for a reason: a dark opening reveal, or one feature segment (the assistant, the display) set apart from the rest.
 - Colour comes from the product: its finish, its screen, and one accent taken from the product's own colour. The accent fills a single word in a headline (`gradient.accent`), tints the name lockup and the final mark, or gives white type a soft halo on black (`color.glow-teal`).
 - On black, light does the work: rim light along an edge, a beam from above, a glow behind a chip. On white, a soft contact shadow under the product and nothing else.
 
@@ -196,7 +198,7 @@ The name lockup again for `time.name_hold`, a hard cut to the mark alone (`layou
 - Keep headlines to one short line, centred, in sentence case.
 - Build headlines a word at a time or scale them down into place, then keep them shrinking.
 - Keep the product moving in every shot.
-- Pick one ground, black or soft white, and hold it for the whole video.
+- Pick one main ground, black or soft white. On the light ground, keep black for a dark opening reveal or one feature segment.
 - Let colour come from the product itself.
 - End on the name, then the mark, then black.
 
@@ -205,7 +207,7 @@ The name lockup again for `time.name_hold`, a hard cut to the mark alone (`layou
 - Fade or slide headlines in from off-screen; they build or settle in place.
 - Use a narrator or on-screen presenter.
 - Add borders, boxes, icons or labels around headlines.
-- Mix black and white grounds in one video.
+- Switch grounds back and forth, or put a light section into a black-ground video.
 - Use stock gradients or colour that doesn't come from the product.
 - Let anything stop dead on screen.
 - Use Apple's logo, product names, renders or fonts.
@@ -215,7 +217,7 @@ The name lockup again for `time.name_hold`, a hard cut to the mark alone (`layou
 **Launch video** (`formats.launch`): 16:9 at 30fps, 55 to 90s. Shots of `formats.launch.shot_s`, hard cuts throughout, `formats.launch.headline_cards` headline cards spread through the video. Opens on the name or a hero reveal (scene A), alternates hero, macro and screen shots with headline cards (scenes B to F), and ends on the closing line and the end sequence (scenes G and H).
 
 **Sound** (`sound`)
-- One produced music track (`sound.music`), no voiceover (`sound.voiceover`). It starts quietly under the opening and builds to a full mix by the middle.
+- One produced music track (`sound.music`), no voiceover (`sound.voiceover`). Most open quietly, `sound.open_below_db` below the middle of the video, and build; some start at full level.
 - Mixed loud and clean: `sound.loudness_lufs` integrated, peaks at `sound.true_peak_dbfs`.
 - Tempo around `sound.tempo_bpm`. Many cuts land on beats and hits in the track (`sound.cuts`), especially at the start of a new section.
 - The music ends with the mark; the final black is silent or carries the last ring of the track.
@@ -226,7 +228,7 @@ These references are 16:9. Headlines and the mark stay centred; headline size is
 ## 9. Agent Prompt Guide
 
 **Quick reference**
-- One ground per video: `#000000` or `#f5f4f7`; ink `#ffffff` or `#000000`
+- One main ground per video: `#000000` or `#f5f4f7`; ink `#ffffff` or `#000000`; light-ground videos cut to black for one segment
 - Headlines: one short line, centred, semibold Inter, capitals about 6% of frame height
 - Words land 100 to 200ms apart with wide gaps that close over 500ms, or the line drops in from 1.8x and settles; then it keeps shrinking 3 to 6% a second
 - On black, light sweeps across the words left to right
