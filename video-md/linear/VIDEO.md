@@ -99,6 +99,7 @@ camera:
 panels:                            # the product's UI, floating in 3D
   lean: back                       # top edge further from the camera than the bottom: the panel faces up at the viewer
   stack: up_right                  # each panel further back steps up and to the right
+  bleed: full                      # the UI fills the frame and runs off every edge; no empty border
   background_dim: 0.6              # opacity floor for content that isn't the event: still readable
 
 legibility:
@@ -188,7 +189,7 @@ Linear motion for everything ambient; strong ease-outs and springs only for thin
 - **The camera never stops.** Every shot is either a constant-speed drift (`camera.drift`) or a long pull-back (`camera.pullback`) that is cut while still moving, somewhere in `camera.pullback.cut_at`.
 - **Panels lean back and face up** at the viewer (`panels.lean`): the top edge is further away than the bottom. They're turned slightly to one side, with rows and columns running level (`camera.roll_at_rest_deg`).
 - **Stacked panels step up and to the right** as they recede (`panels.stack`).
-- **The UI fills the frame.** Panels are framed close and run off the edges; there's no empty black border around the product.
+- **Full bleed** (`panels.bleed`). The UI fills the whole frame and runs off every edge, in every shot, including at the end of a pull-back. There's never an empty black border around the product.
 - **Focus points.** The focus plane sits on whatever is happening and everything else falls gently soft (`camera.depth_of_field`). The blur is subtle: the subject is always crisp and nearby content stays readable. When the action moves, focus racks to it over `camera.depth_of_field.rack_ms` on `ease.travel`.
 
 ## 6. Scenes
@@ -197,10 +198,10 @@ Linear motion for everything ambient; strong ease-outs and springs only for thin
 Canvas `color.black`. The cursor appears, the line types on at `time.char`, holds for `time.hold`, clears in one frame. Each character gets a soft key-click.
 
 **B. Drift**
-The product's core visual in 3D, with focus on the part that's changing. The camera moves at `camera.drift.speed` with slight zoom and roll, at constant speed. Hard cut out on a beat.
+The product's core visual in 3D, full bleed, with focus on the part that's changing. The camera moves at `camera.drift.speed` with slight zoom and roll, at constant speed. Hard cut out on a beat.
 
 **C. Pull-back reveal**
-Start close on a detail. Pull back by `camera.pullback.zoom` with up to `camera.pullback.roll_max_deg` of roll on `ease.pullback`. Cut while it's still moving.
+Start close on a detail. Pull back by `camera.pullback.zoom`, still full bleed at the end of the move, with up to `camera.pullback.roll_max_deg` of roll on `ease.pullback`. Cut while it's still moving.
 
 **D. Title hand-over**
 A plain title cuts in on black, holds about 1s, then fades out over `time.title_fade` while scene C starts underneath.
@@ -229,7 +230,7 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Move the camera over a still graphic.
 - Add captions or labels to explain what's happening.
 - Tilt panels so they face down, or roll the camera so rows slope.
-- Shrink the product to a small panel floating in the middle of an empty frame.
+- Shrink the product to a panel floating in an empty frame. Every shot is full bleed.
 - Blur at random or so hard that nothing is sharp; never let the active element fall out of focus or let overlapping layers ghost text.
 - Dim surrounding content so far it turns to grey mush.
 - Blink the cursor, or animate title text any way other than typing.
