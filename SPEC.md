@@ -23,7 +23,7 @@ It's the motion sibling of [DESIGN.md](https://github.com/google-labs-code/desig
 
 ## Frontmatter
 
-All keys are optional except `name`, `spec`, `color`, `time`, `ease` and `formats`. Units are fixed so tools can read them without guessing:
+All keys are optional except `name`, `spec`, `color`, `time`, `ease` and `formats`. Units are fixed so they mean the same thing everywhere:
 
 | Kind | Unit |
 |---|---|
