@@ -8,6 +8,8 @@ color:
   white: "#ffffff"                 # title type; white UI grounds
   canvas: "#dedede"                # the product canvas behind frames and windows
   canvas-dark: "#969696"           # a darker canvas, in one spot
+  code-dim: "#161616"              # the code field behind titles, barely above black
+  code-light: "#c4c4c4"            # the code field on the canvas grey
   accent-yellow: "#f9fc5d"         # a new title line on black, for a few frames
   accent-blue: "#0079ff"           # the same job on light grounds
   cursor-pink: "#ff22bc"           # multiplayer cursors and their name chips
@@ -41,6 +43,11 @@ type:
     family: "a monospace"
     substitute: "JetBrains Mono"
     case: as-written               # "app.tsx", "var", "#00B6FF"
+  code_field:                      # full-frame lines of CSS variables behind a title or between shots
+    family: "a monospace"
+    substitute: "JetBrains Mono"
+    line_pitch: [0.085, 0.119]     # fraction of frame height: on black / on the canvas
+    flicker: on twos               # characters blank out and return, a different scatter every step
 
 motion:
   step_fps: 12                     # everything moves on twos at 24fps: 77-89% of changes hold for a frame
@@ -100,6 +107,7 @@ Busy, collaborative and quick. A Figma launch spot feels like a full room workin
 |---|---|---|
 | `color.black` / `color.white` | #000000 / #ffffff | Title and end cards; white UI grounds |
 | `color.canvas` / `color.canvas-dark` | #dedede / #969696 | The canvas the product sits on |
+| `color.code-dim` / `color.code-light` | #161616 / #c4c4c4 | The code field, on black / on the canvas |
 | `color.accent-yellow` | #f9fc5d | A new title line on black, for a few frames |
 | `color.accent-blue` | #0079ff | The same on light grounds |
 | `color.cursor-pink` / `-green` / `-blue` / `-coral` / `-yellow` | #ff22bc / #14ac5c / #0074ea / #f76854 / #fecb28 | Multiplayer cursors and name chips |
@@ -144,16 +152,19 @@ Busy, collaborative and quick. A Figma launch spot feels like a full room workin
 ## 6. Scenes
 
 **A. Title on black**
-One or two white lines arriving a line at a time with the accent flash, held `time.title_hold`, drifting up out.
+One or two white lines arriving a line at a time with the accent flash, held `time.title_hold`, drifting up out. Behind them, a full-frame field of CSS-variable code (`type.code_field`) in `color.code-dim`, so faint it reads as texture, its characters flickering on twos.
+
+**A2. Code to design**
+The code field on the canvas (`color.code-light` on `color.canvas`, larger and closer) cuts to a frame that builds itself: pale placeholder blocks first, then the real pieces (heading, image, button) dropping in one at a time, a piece a step.
 
 **B. Working canvas**
-Several frames on `color.canvas`, and named multiplayer cursors working on them. The view pulls back as the shot goes on (`motion.canvas_pullback`).
+Several frames on `color.canvas`, full of real content (photos, prices, buttons), and named multiplayer cursors working on them. The view pulls back as the shot goes on (`motion.canvas_pullback`).
 - **The cursor:** a solid arrowhead in the person's colour (`color.cursor-*`) with a white outline and a soft shadow, and its name chip (`layout.chip_height`, white text, black on yellow) fixed just under it. Arrow and chip move as one. Each person's arrowhead keeps its own angle. Cursors live on the canvas, so they shrink with it as the view pulls back.
 - **How they move:** hand-animated on twos. A cursor makes a small curl over what it's working on, then swoops to the next target, fastest mid-flight (`motion.cursor_swoop`), and eases in to settle.
 - **What they do:** every arrival changes the canvas. A frame gets a `color.selection` outline, a frame is duplicated into a variant beside it, an image or a layout swaps, a new frame appears. Cursors never just drift past.
 
 **C. Close-up action**
-A crop into one control: a prompt typed and sent, a button clicked by a large pointer, a toggle switched.
+A crop into one control: a prompt typed and sent, a button clicked by a large pointer, a toggle switched. A prompt box usually floats over the file it's about, not over an empty ground.
 
 **D. Word swap**
 A title on the canvas holding its first line while the last phrase swaps, each new phrase in the accent.
@@ -200,6 +211,7 @@ These references are 16:9. Titles and the logo stay centred; title size is set a
 **Quick reference**
 - Animate on twos (12 steps a second at 24fps); hard cuts every 1 to 2 seconds
 - Titles: white, centred, one or two lines on black; each new line flashes `#f9fc5d` for 3 frames
+- Behind titles, a faint flickering field of CSS code (`#161616` on black); frames build from placeholder blocks, a piece a step
 - Product on a `#dedede` canvas or white; named cursors (solid arrowheads with the name chip fixed under them) swoop to frames and change them, while the view pulls back
 - End: tagline on black, a stepped collage of code tokens and coloured blocks, the logo alone on black
 - Music only, about 129 bpm, loud
