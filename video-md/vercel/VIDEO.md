@@ -26,7 +26,7 @@ type:
     color: ink
   caption:
     inherits: statement
-    cap_height: 0.042
+    cap_height: 0.046
   line:
     family: "Geist Mono"
     substitute: "JetBrains Mono"
@@ -48,7 +48,7 @@ type:
     substitute: "Inter"
     weight: 500
     case: sentence
-    cap_height: 0.026
+    cap_height: 0.023
     color: ink
 
 cursor_block:
@@ -124,7 +124,7 @@ footage:
   people: natural                  # interviews, presenters and recaps: dark, low-key rooms in their own colour
 
 legibility:
-  min_text: 0.026                  # smallest text you're meant to read
+  min_text: 0.021                  # smallest text you're meant to read: the lower third
 
 sound:
   launch:
@@ -139,7 +139,6 @@ sound:
 layout:
   anchor: center
   logo_width: [0.08, 0.27]         # the mark alone, fraction of frame width
-  title_safe: 0.9
 
 formats:
   launch:
