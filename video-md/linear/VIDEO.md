@@ -212,7 +212,7 @@ The `cursor_disc` enters from the frame edge and settles on a control over `time
 Messages appear one by one in the centre, each fading in over `time.message_in` while scaling up from `message.scale_from`. The stack shifts up on `ease.stack`. The pace accelerates until the screen is a wall of messages, then fade to black.
 
 **G. End card**
-- **Launch:** `time.black_before_logo` of black, then the logo cuts in at `layout.logo_width`, centred, and holds.
+- **Launch:** `time.black_before_logo` of black, then the logo cuts in on a single frame at `layout.logo_width`, centred, and holds to the end. No animation: no build, fade, scale or glow. A low, quiet hit can land on the cut.
 - **Feature:** the navy gradient with the URL in `type.url`, centred. Hold, then fade out over `time.end_fade`.
 
 ## 7. Do's and Don'ts
@@ -235,6 +235,8 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Blink the cursor, or animate title text any way other than typing.
 - Ease fades, or let the camera come to rest on screen.
 - Add colour or gradients to the launch video.
+- Animate the logo in, or add a sting with a flare or swell.
+- Add sound effects that don't match a moment on screen.
 - Use Linear's logo, wordmark, product UI or Asks mark.
 
 ## 8. Formats & Aspect Ratios
@@ -247,6 +249,9 @@ Messages appear one by one in the centre, each fading in over `time.message_in` 
 - Launch: minimal electronic at about `formats.launch.tempo_bpm`, building to a peak about 70% of the way through, then falling away under the titles and logo. No voiceover. Mixed quiet, at `formats.launch.loudness_lufs`.
 - Feature: a steady bed at about `formats.feature.tempo_bpm`, at `formats.feature.loudness_lufs`.
 - Cuts land on the beat; typed characters get a soft key-click.
+- Music: a steady, focused pulse that builds without a drop. No big hits, risers or anthemic swells.
+- Sound effects are sparse and quiet, sitting under the music. Each one marks a single moment on screen: a soft tick as an item lands, a soft drop as something locks into place, a light shimmer as something lights up.
+- No whooshes on slow moves. Drifts, pull-backs and long glides stay silent; a whoosh only belongs on a fast move it can match.
 
 **Other aspect ratios**
 - **16:9 launch:** keep everything centred; size titles by `type.title.cap_height` against the new frame height.
