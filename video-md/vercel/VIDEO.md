@@ -1,7 +1,7 @@
 ---
 name: Vercel
 spec: video.md/0.2
-summary: White on pure black and nothing else. Lower-case mono typed with a blinking block cursor, small labels in hairline boxes, black-and-white footage broken up by fields of pixel glyphs, and a presenter who talks you through the product. Every video ends on a mark cut in from black.
+summary: White on pure black and nothing else. Lower-case mono typed with a blinking block cursor, small labels in hairline boxes, black-and-white footage broken up by fields of pixel glyphs, and a presenter who talks you through the product. Every video ends on a mark on black.
 references:
   - "eve: AI agents without the plumbing (Aug 2026): https://www.youtube.com/watch?v=325V6ziaTmA"
   - "Shopify and Vercel are rebuilding Hydrogen for faster storefronts (Aug 2026): https://www.youtube.com/watch?v=sKA_48hcj_k"
@@ -82,6 +82,8 @@ time:                              # milliseconds
   black_before_logo: 600
   logo_hold: 3400
   black_after_logo: 1200
+  event_end_hold: 1500             # each event end card
+  wordmark_build: 800              # an event wordmark assembling itself
 
 ease:
   out: "cubic-bezier(0.15, 1, 0.15, 1)"          # entrances and dimming
@@ -170,7 +172,7 @@ Values in `code` refer to the tokens above.
 
 ## 1. Atmosphere
 
-Black, white and very little else. A Vercel video looks like a terminal that learned to edit video. Short lines of lower-case mono type appear one character at a time behind a solid block cursor. Small labels sit in hairline boxes and stack up into diagrams. Old lines fade to grey as new ones arrive. Product videos are led by a person, a founder or product lead talking to camera, who stays in a small window while the screen does the explaining. Event videos swap the person for black-and-white footage, broken up by fields of tiny flickering glyphs. Nothing glows, nothing has a gradient, and every video ends on a mark cut in from black.
+Black, white and very little else. A Vercel video looks like a terminal that learned to edit video. Short lines of lower-case mono type appear one character at a time behind a solid block cursor. Small labels sit in hairline boxes and stack up into diagrams. Old lines fade to grey as new ones arrive. Product videos are led by a person, a founder or product lead talking to camera, who stays in a small window while the screen does the explaining. Event videos swap the person for black-and-white footage, broken up by fields of tiny flickering glyphs. Nothing glows, nothing has a gradient, and every video ends on a mark on black.
 
 ## 2. Colour & Light
 
@@ -197,7 +199,7 @@ Black, white and very little else. A Vercel video looks like a terminal that lea
 - **Captions** in event videos use `type.caption`: a short sans line, centred, over the pixel field.
 - Nothing smaller than `legibility.min_text` is meant to be read.
 - **Names** use `type.lower_third`: name and role in a small dark box, bottom left (`presenter.lower_third`).
-- **Commands and URLs** at the end use `type.command`, typed with the block cursor.
+- **Commands and URLs** on a launch end card use `type.command`, typed with the block cursor.
 
 ## 4. Motion & Easing
 
@@ -227,10 +229,10 @@ The presenter talks to camera, full frame, in a dark room. Their name and role a
 One `type.label_large` in a `label_box` fills the middle of the frame. It's replaced by the next every `time.label_swap` while a counter underneath ticks up. Then every label appears at once, small, in a grid, and a `type.statement` with the final count lands under it.
 
 **C. The brief**
-A small mono heading, then a sans title, then short lines that blur in one at a time (`time.enter`), each pushing the one before it to `color.dim`.
+A small mono heading in `type.label` and `color.dim`, then a title in `type.statement`, then short lines in `type.caption` that blur in one at a time (`time.enter`), each pushing the one before it to `color.dim`.
 
 **D. File tree**
-The product's structure as an indented mono tree, one line at a time, with a dim comment beside each entry. As the presenter talks about each entry, that line goes white and the rest dim.
+The product's structure as an indented mono tree in `type.command`, one line at a time, with a comment in `type.label` and `color.dim` beside each entry. As the presenter talks about each entry, that line goes white and the rest dim.
 
 **E. Screen**
 A real screen recording, dark UI, in the presenter's window layout or side by side (`presenter.split`). The camera punches in on what matters (`camera.punch`) and pulls back out.
@@ -244,8 +246,11 @@ A single `type.line`, centred, typed behind the block cursor. Words can be repla
 **H. Event recap**
 Live footage from the event, cut on the beat (`formats.event.shot_s`), with occasional `type.line` words typed over it. The event's wordmark sits small in the top-left corner throughout.
 
-**I. End card**
-The install command or URL types on in `type.command` and the cursor blinks. Cut to black for `time.black_before_logo`. The mark cuts in, centred, at `layout.logo_width`, with no animation. The URL appears under it. Hold for `time.logo_hold`, then cut to black for `time.black_after_logo`.
+**I. End card (launch)**
+The install command or URL types on in `type.command` and the cursor blinks. Cut to black for `time.black_before_logo`. The product's mark cuts in, centred, at `layout.logo_width`, with no animation. The URL appears under it. Hold for `time.logo_hold`, then cut to black for `time.black_after_logo`.
+
+**J. End cards (event)**
+The URL types on in `type.line` and the cursor blinks. Hard cut to a short call to action, typed the same way. Hard cut to the event wordmark, small and centred: in a teaser it cuts in still, in a recap it assembles itself over `time.wordmark_build`. Each card holds for about `time.event_end_hold`.
 
 ## 7. Do's and Don'ts
 
@@ -255,7 +260,7 @@ The install command or URL types on in `type.command` and the cursor blinks. Cut
 - Dim what came before instead of removing it.
 - Keep motion fast, then completely still.
 - Let a real person explain the product, and show the real product on screen.
-- End on the mark cut in from black.
+- End on a mark on black.
 
 **Don't**
 - Use colour in graphics.
@@ -263,7 +268,7 @@ The install command or URL types on in `type.command` and the cursor blinks. Cut
 - Use a thin line cursor, or ease the typing.
 - Tilt the camera or add depth of field.
 - Pan during a punch-in, or punch in without motion blur.
-- Animate the logo.
+- Animate the product's mark on a launch end card.
 - Add sounds to typing.
 - Use Vercel's logo, wordmark, footage or product UI.
 
@@ -271,7 +276,7 @@ The install command or URL types on in `type.command` and the cursor blinks. Cut
 
 **Launch video** (`formats.launch`): 16:9 at 24 to 30fps, two to three minutes, led by the presenter. A, then B, C and D in any order to explain the problem and the product, E to show it working, and I to close. F can bridge two sections.
 
-**Event video** (`formats.event`): 16:9 at 25 or 30fps, 30 to 60 seconds, no presenter. A teaser runs F and G over black-and-white city footage, then I with the event URL and wordmark. A recap runs H, cutting on every second beat.
+**Event video** (`formats.event`): 16:9 at 25 or 30fps, 30 to 60 seconds, no presenter. A teaser runs F and G over black-and-white city footage, then J. A recap runs H, cutting on every second beat, then J.
 
 **Sound** (`sound`)
 - Launch: the presenter's voice leads, over a quiet electronic bed at about `formats.launch.tempo_bpm`, mixed at `formats.launch.loudness_lufs`.
@@ -290,7 +295,7 @@ Both formats are 16:9.
 - Entrances in about 170ms on `cubic-bezier(0.15, 1, 0.15, 1)`; old lines dim instead of leaving
 - Camera only punches in on screens: about one fixed point, motion-blurred, `cubic-bezier(0.22, 1, 0.36, 1)` over 900ms, then back out
 - Pixel-glyph fields over black-and-white footage in event videos
-- End: typed command, black, mark cut in, URL under it, hold, black
+- Launch end: typed command, black, mark cut in, URL under it, hold, black. Event end: typed URL, typed call to action, wordmark
 
 **Prompt**
 
