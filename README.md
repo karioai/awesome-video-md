@@ -44,7 +44,6 @@ Full format: **[SPEC.md](SPEC.md)**
 **Coming next:** Vercel · Stripe · Apple keynote · Notion · Figma · Raycast · Arc · Framer · Supabase · Anthropic · OpenAI · Cursor
 [Request one →](../../issues/new?template=request.yml)
 
-> Every preview above is an **original video for a fictional product** (here, "Overlap", a scheduling tool), made in [Kario](https://karioai.com) from the VIDEO.md beside it. No brand footage, logos or assets are used.
 
 ## What's inside each VIDEO.md
 
