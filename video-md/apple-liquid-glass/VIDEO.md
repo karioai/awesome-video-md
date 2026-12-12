@@ -29,7 +29,9 @@ glass:
 motion:
   content: scrolls                 # app content moves continuously under the glass in interface shots
   ground_drift_px_s: [2, 10]       # in the standalone close-ups of a control over a photograph, the photograph barely moves (3 shots, 1080p)
-  morph_s: [0.6, 0.8]              # button to menu, menu back to button, button to sheet: a fast start and a long, springy settle
+  morph_s: [0.6, 0.8]              # button to menu, menu back to button, button to sheet, including the settle
+  overshoot: small                 # the shape passes its target by a few percent and settles once; no repeated bounce
+  blob: true                       # mid-morph the glass goes soft and drop-like, and its contents blur out and back in
   minimise: on-scroll              # the tab bar shrinks to a single button and the mini player slides into its row as content scrolls
   tint: adaptive                   # symbols and glass flip between light and dark as content of the other tone passes beneath
   sheet_opacity: grows             # a sheet starts see-through and turns solid as it rises
@@ -94,7 +96,7 @@ Calm, tactile and precise. The material is the subject, and the video treats it 
 | Wordmark | blur clears into the letters | about a second |
 
 - **The glass is in use.** In the interface shots the content keeps scrolling underneath (`motion.content`), so the lensing is always moving across the glass's edge.
-- **Controls change shape rather than appear.** A menu grows out of the button that opened it and shrinks back into it, and a sheet grows out of a small control (`motion.morph_s`, measured on three morphs at 29.97 fps).
+- **Controls change shape rather than appear.** A menu grows out of the button that opened it and shrinks back into it, and a sheet grows out of a small control (`motion.morph_s`, measured on three morphs at 29.97 fps). The shape passes its target by a few percent and settles once (`motion.overshoot`). Halfway through, the glass goes soft and drop-like while its contents blur out and the new ones blur in (`motion.blob`).
 - **It gets out of the way.** Scrolling minimises the tab bar to a single button and moves the mini player into the same row (`motion.minimise`).
 - **Tint follows the content.** As a dark picture scrolls under a bar, its symbols turn white, and they turn black again over a light page (`motion.tint`).
 - **Sheets thicken as they rise.** A rising sheet starts see-through and ends solid (`motion.sheet_opacity`).
