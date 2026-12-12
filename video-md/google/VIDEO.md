@@ -1,200 +1,201 @@
 ---
 name: Google
 spec: video.md/0.2
-summary: Real footage, with the act of asking laid over it. A frosted glass search pill draws itself on with a streak of light and a question types into it. The answer then scrolls past as large lines over the footage, the line in focus lit by a soft rainbow gradient while the others fade back and blur. Light trails follow motion, phone clips sit as cards on white, and a short closing line gives way to white and the mark spinning in.
+summary: Material motion. Bright white or pastel grounds lit by one big soft colour orb. Words don't simply appear; they condense out of the orb in its colour and settle to ink, smear in on motion blur, or swell from thin to heavy. Shapes are soft and squishy; a chat bubble flips up from a sliver, then swells into a pill with a spring. Each feature gets its own colour, and every beat is one short phrase, centred and large.
 
 color:
-  white: "#ffffff"                 # ground for phone-clip cards and the end mark
-  type: "#ffffff"                  # all type over footage
-  dim: 0.35                        # opacity of the lines out of focus
-  glass: "rgba(40, 44, 52, 0.40)"  # search pill fill: translucent grey over footage
-  halo: "#ffffff"                  # soft glow around the pill and lit type
-  # Spectrum: the gradient on lit words, the pill's edge and light trails.
-  # Medians of bright, saturated glyph pixels across 13 frames, by hue.
-  spectrum-red: "#e99286"
-  spectrum-orange: "#e1b17b"
-  spectrum-yellow: "#e8d174"
-  spectrum-green: "#8ff4c9"
-  spectrum-blue: "#7cbce6"
-  spectrum-pink: "#dd95a0"
-
-gradient:
-  spectrum: [spectrum-red, spectrum-orange, spectrum-yellow, spectrum-green, spectrum-blue, spectrum-pink]
+  white: "#ffffff"                 # main ground
+  ink: "#1c2024"                   # settled type (measured #1c2024 to #211f21)
+  accent-blue: "#5577da"           # type still condensing out of a blue orb
+  # Feature tints and orbs, one pair per section
+  orb-blue: "#aec4fd"              # measured #82adf0 to #aec4fd
+  tint-green: "#e2f1e0"            # ground corner, measured #cde5cb to #e2f1e0
+  orb-orange: "#e7af8b"
+  tint-pink: "#fee8f0"
+  pink-deep: "#fdb7d0"
+  tint-lavender: "#ddd4eb"
+  orb-violet: "#d496f7"
+  bubble: "#dde6fb"                # chat bubble fill
 
 type:
-  family: "Google Sans"
+  family: "Google Sans Flex"
   substitute: "Figtree"
-  weight: 400
-  case: [sentence, lower]           # queries are lower case, as typed
-  query:
-    cap_height: 0.048              # text inside the pill, fraction of frame height
-    color: type
-  answer:
-    cap_height: 0.10               # the large scrolling lines
-    line_pitch: 0.27               # baseline to baseline; neighbours sit well apart
-    color: type                    # the focus line takes gradient.spectrum and a halo
-  caption:
-    cap_height: [0.045, 0.05]      # short centred sentences and the closing line
-    color: type
+  weight: [300, 900]               # the weight itself animates
+  case: sentence
+  statement:
+    cap_height: [0.105, 0.15]      # fraction of frame height
+    width: [0.57, 0.74]            # fraction of frame width
+    center_y: 0.5
+    color: ink
+    lines: [1, 2]
+  giant:
+    line_height: 0.63              # ascender to descender; one word that overflows the frame ("swipe", "NICE")
+  legal:
+    line_height: 0.01              # fine print, centred near the bottom
 
-pill:
-  width: 0.80                      # fraction of frame width
-  height: 0.163                    # fraction of frame height; fully rounded ends
-  center_y: [0.48, 0.52]           # across the middle of the frame, over the footage
-  mark_height: 0.097               # the mark at its left end
-  draw_on_ms: 500                  # a light streak shoots out sideways, then the pill forms round it
-  typing_cps: 17                   # characters per second, with a caret
-  fresh_glow: true                 # the last few letters typed carry the spectrum, then settle to white
+orb:
+  diameter: [0.6, 1.0]             # fraction of frame height; a radial glow, no edge
+  drift: true                      # it slides across as the word forms
+  per_section: true                # each feature gets its own colour
 
-answer:
-  lines_visible: [3, 4]            # focus line plus neighbours above and below, cut by the frame edge
-  step_s: [1.4, 1.8]               # time each line stays in focus
-  step_ms: 150                     # the scroll to the next line smears with motion blur
-  neighbour_blur: true
+reveal:                            # how a word arrives; one per beat
+  condense_ms: 1100                # letters form left to right out of the orb, blurred and in its colour, then settle to ink
+  smear_ms: 300                    # the word slides in on heavy horizontal motion blur
+  weight_morph_ms: [600, 1000]     # thin to black (or black to thin), sometimes with a gradient fill and grain
+  word_stagger_ms: [200, 350]      # words of a phrase one at a time
+  exit: blur                       # words leave by blurring out and shrinking, or by a cut
 
-trail:                             # light drawn onto footage
-  stroke: white core, spectrum tail
-  draw_ms: [500, 800]
+bubble:                            # chat bubbles and pill buttons
+  flip_ms: 300                     # starts as a thin sliver, turns face-on as a circle
+  grow_ms: 800                     # circle stretches into a pill as the text types
+  overshoot: 0.05                  # settles with about 5% bounce
+  tilt_deg: [-12, 12]              # bubbles sit tilted, stacked, slightly 3D
 
-cards:
-  height: 0.89                     # vertical phone clips as cards on white, fraction of frame height
-  ground: white
+shapes:
+  library: [pill, circle, squircle, scallop, cookie, flower, burst]
+  morph: true                      # shapes change into one another
+  spring: true
 
-endcard:
-  closing_line: caption            # two or three words over a held wide ("Search on.")
-  closing_hold_s: [1.5, 3.0]
-  mark_spin_ms: 400                # the mark spins in out of a blurred ring
-  mark_height: 0.16
-  mark_hold_s: [2.5, 3.0]
+sticker:                           # 3D emoji or icons popping round a word
+  count: [3, 5]
+  pop_ms: 300
+
+time:
+  beat_s: [1.2, 3.0]               # one phrase per beat
+  section_s: [4, 10]               # one feature, one colour
+  transition: blur                 # sections dissolve through blur and the orb, rarely a hard cut
+
+end:
+  lockup: true                     # wordmark and mark centred, held 2 to 4s
 
 sound:
   voiceover: none
-  music: "one produced track"
-  loudness_lufs: [-19.1, -8.3]
+  music: "one produced track, type lands on its accents"
 
 formats:
-  campaign:
+  feature:
     aspect: "16:9"
     size: [1920, 1080]
-    fps: [24, 30]
-    duration_s: [27, 180]
+    fps: [24, 60]
+    duration_s: [38, 65]
 ---
 
 # Google: VIDEO.md
 
-> Not affiliated with or endorsed by Google. Google's name, mark, products and fonts belong to Google.
+> Not affiliated with or endorsed by Google. Google, Android, Material, their marks and fonts belong to Google.
 
-Values in `code` refer to the tokens above.
+This is Google's Material motion language as its own feature videos use it: pure motion graphics, not filmed ads. Values in `code` refer to the tokens above.
 
 ## 1. Atmosphere
 
-Curious and warm. The footage is real life (people playing, cheering, trying, crying), and the graphics are the act of asking about it. A question appears, it's answered, and the answer turns into the next shot. The graphics are light, literally: frosted glass, glowing edges, type lit by a soft rainbow. They sit over the picture without covering it, then clear away.
+Bright, soft and bouncy. Everything feels physical: letters condense like vapour, bubbles inflate, buttons squish. It's playful, but it never gets loud. The ground stays white or pastel, there's one colour at a time, and one short phrase holds the centre. The energy comes from how things arrive, not from how much is on screen.
 
 ## 2. Colour & Light
 
 | Token | Value | Role |
 |---|---|---|
-| `color.type` | #ffffff | Every word over footage |
-| `color.glass` | grey at 40% | The search pill's fill |
-| `color.halo` | #ffffff | Soft glow around the pill and lit words |
-| `gradient.spectrum` | `color.spectrum-red` #e99286 → `color.spectrum-orange` #e1b17b → `color.spectrum-yellow` #e8d174 → `color.spectrum-green` #8ff4c9 → `color.spectrum-blue` #7cbce6 → `color.spectrum-pink` #dd95a0 | Lit words, the pill's edge, light trails |
-| `color.white` | #ffffff | Ground for phone-clip cards and the end mark |
+| `color.white` | #ffffff | Main ground |
+| `color.ink` | #1c2024 | Settled type |
+| `color.accent-blue` | #5577da | Letters still forming out of a blue orb |
+| `color.orb-blue` / `color.tint-green` / `color.orb-orange` / `color.tint-pink` / `color.tint-lavender` | #aec4fd / #e2f1e0 / #e7af8b / #fee8f0 / #ddd4eb | One per feature section |
+| `color.pink-deep` / `color.orb-violet` | #fdb7d0 / #d496f7 | Deeper ends of the pink and lavender sections |
+| `color.bubble` | #dde6fb | Chat bubbles |
 
-- **Colour comes from the footage.** The graphics add white, translucent grey and one pastel spectrum.
-- **The spectrum is light, not paint.** It runs across a word or along an edge with a soft glow, and always on something that's active: the line being read, the letters just typed, the pill as it forms, a trail following motion.
-- **Out of focus means dim.** Lines that aren't being read drop to `color.dim` and blur.
+- **One colour per section** (`orb.per_section`). A feature's colour shows as a soft radial orb (`orb.diameter`) on white, or tints the whole ground.
+- **The orb is light, not a shape.** It has no edge, drifts as the word forms (`orb.drift`), and carries the word's colour until it settles.
+- Product colour comes in through screenshots, emoji and UI. The type itself ends in `color.ink`.
 
 ## 3. Typography in Motion
 
-- **One family, regular weight** (`type.family`, `type.weight`; `type.substitute` where it isn't available). Queries are lower case, exactly as typed; answers and captions are in sentence case (`type.case`).
-- **The pill** is `pill.width` of the frame and `pill.height` tall, centred across the middle (`pill.center_y`), with the mark at its left end (`pill.mark_height`).
-- **The query** (`type.query`) types into the pill at `pill.typing_cps` with a caret. The last few letters glow in the spectrum, then settle to white (`pill.fresh_glow`).
-- **The answer** (`type.answer`) is large, with capitals at 10% of frame height. It runs as a vertical list over the footage: the focus line is lit with `gradient.spectrum` and a halo, and the lines above and below are dimmed, blurred (`answer.neighbour_blur`) and cut by the frame edge (`answer.lines_visible`). Every `answer.step_s` the list scrolls up one line, smeared by motion blur over `answer.step_ms`.
-- **Captions** (`type.caption`) are small and centred, built one word at a time. A key phrase is lit in the spectrum ("This year, there were `moments`").
-- **The closing line** is two or three words ("Search on.", "Ask more with Google Search.") over a held wide, with the product name lit.
+- **One variable family** (`type.family`, or `type.substitute`), and its weight is part of the motion (`type.weight`). Sentence case (`type.case`).
+- **Statements** (`type.statement`): one or two short lines, centred, capitals 10.5–15% of frame height. A phrase may be split across beats ("New features / just dropped", "Share with just a tap / with Quick Share").
+- **Ways a word arrives**, one per beat (`reveal`):
+  - It condenses out of the orb, left to right: blurred, in the orb's colour (`color.accent-blue`), then sharp ink (`reveal.condense_ms`).
+  - It smears in on heavy horizontal motion blur (`reveal.smear_ms`).
+  - Its weight swells from thin to black, or relaxes the other way, sometimes filling with a gradient and grain (`reveal.weight_morph_ms`).
+  - Its words land one at a time (`reveal.word_stagger_ms`).
+- **Type gets physical.** A line bends on a curve or tilts in 3D ("now in 3D"), letters bob along a wave, and a word repeats into a field of copies ("more more more"). One word can grow until it overflows the frame (`type.giant`).
+- **Exits blur out** (`reveal.exit`).
+- **Fine print** sits centred near the bottom, very small (`type.legal`).
 
 ## 4. Motion & Easing
 
 | Use | How | Duration |
 |---|---|---|
-| Pill appearing | light streak out sideways, pill forms round it | `pill.draw_on_ms` |
-| Typing | per character, with a caret | `pill.typing_cps` |
-| Answer list stepping | scroll up one line, motion blur | `answer.step_ms` |
-| Light trail | drawn along the motion, spectrum tail | `trail.draw_ms` |
-| Shot to shot | hard cut | 1 frame |
-| End mark | spins in out of a blurred ring | `endcard.mark_spin_ms` |
+| Word condensing from the orb | blur clears left to right, colour to ink | `reveal.condense_ms` |
+| Word smearing in | horizontal motion blur | `reveal.smear_ms` |
+| Weight morph | thin ↔ black | `reveal.weight_morph_ms` |
+| Bubble arriving | sliver flips to a circle, then stretches to a pill | `bubble.flip_ms` + `bubble.grow_ms` |
+| Shapes, buttons, stickers | spring, about 5% overshoot | `sticker.pop_ms` |
+| Section to section | blur dissolve through the orb (`time.transition`) | about 0.3s |
 
-The graphics react to the footage. A trail follows the ball, a pill lands in empty sky, and the answer scrolls in time with the cuts underneath.
+Everything has springs. Bubbles and buttons overshoot and settle (`bubble.overshoot`), shapes morph into one another (`shapes.morph`, `shapes.spring`), and stickers pop with a bounce.
 
 ## 5. Camera & Depth
 
-- **Full-bleed footage.** Handheld and long-lens sports and life shots, cut fast.
-- **Phone clips go on white.** Vertical clips sit as cards `cards.height` tall, centred on `cards.ground`, cutting in among the full-bleed shots.
-- **Graphics stay flat** and parallel to the screen. Depth comes from glow and blur, not perspective.
+- **Flat ground, soft 3D objects.** Bubbles, phones and cards tilt in 3D (`bubble.tilt_deg`) and float over the flat ground with soft shadows. The camera stays still.
+- **UI is a prop.** Phones and screenshots fly in tilted, stack and slide, always on the white or tinted ground, never full frame for long.
+- **Shapes** come from one soft family (`shapes.library`): pills, circles, squircles, scallops, cookies, flowers, bursts.
+- **Stickers** (`sticker.count`): 3D emoji or icons pop in around a word and hold.
 
 ## 6. Scenes
 
 **A. Open**
-Footage, with a small caption built word by word, key phrase lit.
+The product name condenses out of a coloured orb, and the mark pops up under it.
 
-**B. Ask**
-The pill draws on over a shot (`pill`), the mark appears at its left end and the question types itself out. It may hold across one or two cuts.
+**B. Headline**
+"New features just dropped": the words land one at a time, centred.
 
-**C. Answer**
-The answer list scrolls over a run of shots (`answer`), one lit line at a time. It sometimes cuts to the answer page itself, on white.
+**C. Feature**
+For each feature, a section in its own colour (`time.section_s`). The phrase arrives one way, then the feature is shown as a prop: a phone sliding in, bubbles inflating, a button squishing, stickers popping.
 
-**D. Follow**
-A light trail draws along the action (`trail`): a white core with a spectrum tail (`trail.stroke`). Or a scan frame closes round the subject.
+**D. Flourish**
+One beat of pure type: a weight morph, a field of repeated words, or a giant word overflowing the frame.
 
-**E. Phone clips**
-Vertical clips as cards on white (`cards`), between full-bleed shots.
-
-**F. Close**
-A held wide with the closing line (`endcard.closing_line`) for `endcard.closing_hold_s`, then a cut to white and the mark spinning in, `endcard.mark_height` tall, held `endcard.mark_hold_s`.
+**E. End**
+The wordmark and mark, centred on white, held (`end.lockup`).
 
 ## 7. Do's and Don'ts
 
 **Do**
-- Show real footage and lay the asking over it: a typed question, then the answer.
-- Draw the pill on with light and type the query in lower case.
-- Light only what's active with the spectrum; dim and blur the rest.
-- Let the answer scroll in step with the cuts.
-- Put vertical clips on white as cards.
-- End on a two- or three-word line, then the mark on white.
+- Keep the ground white or pastel, with one soft colour orb per section.
+- Give every beat one short phrase, centred and large.
+- Animate how type is made: condensing, smearing, swelling in weight.
+- Make shapes squishy and springy; bubbles inflate, buttons squash.
+- Tilt the props in soft 3D and keep the camera still.
+- Dissolve between sections through blur.
 
 **Don't**
-- Use solid colour panels, boxes or lower thirds.
-- Paint type in flat brand colours; the spectrum is a glow.
-- Fly or bounce type in; it types, builds word by word or scrolls.
-- Cover the subject with the pill or the answer.
-- Add a voiceover.
-- Use Google's mark, logo colours, products or fonts.
+- Use hard-edged colour blocks or gradients with visible edges.
+- Pop type in flat with a plain fade.
+- Use stiff, linear moves; everything springs.
+- Crowd the frame. It's one phrase, one colour and one prop at a time.
+- Use Google's or Android's marks, the bugdroid, or Google's fonts.
 
 ## 8. Formats & Aspect Ratios
 
-**Campaign** (`formats.campaign`): 16:9 at 24 or 30fps, 27 seconds to 3 minutes. Open (A), then one or more rounds of ask and answer (B, C), with follows and phone clips between them (D, E), ending on the close (F).
+**Feature video** (`formats.feature`): 16:9, 38 to 65 seconds. An open (A), a headline (B), three to five feature sections (C) with a flourish (D) between them, and the end (E). Beats run `time.beat_s`.
 
 **Sound** (`sound`)
-- One produced track (`sound.music`), no voiceover (`sound.voiceover`).
-- Integrated loudness varies widely across the set (`sound.loudness_lufs`).
+- One produced track, music only (`sound.music`, `sound.voiceover`).
 
 **Aspect ratios**
-These references are 16:9. The pill stays at `pill.width` of the frame, and type is sized by cap height against frame height.
+These references are 16:9. Statements stay centred and are sized by cap height against frame height.
 
 ## 9. Agent Prompt Guide
 
 **Quick reference**
-- Real footage, hard cuts; graphics are white, translucent glass and a pastel spectrum glow
-- Search pill 80% of frame width, 16% tall, frosted grey, drawn on with a light streak in 0.5s; lower-case query types at 17 characters a second
-- Answer as a scrolling list over footage: capitals at 10% of frame height, focus line lit with the spectrum, neighbours dimmed and blurred, a step every 1.4 to 1.8s
-- Light trails follow motion; vertical clips sit as cards on white
-- Close: a two- or three-word line over a held wide, then the mark spins in on white
-- Music only
+- White or pastel ground; one soft radial orb per section (blue `#aec4fd`, green, orange `#e7af8b`, pink, lavender); ink `#1c2024`
+- One short phrase per beat, centred, capitals 10.5–15% of frame height
+- Words condense out of the orb (blurred, in its colour, then ink, about 1.1s), smear in on motion blur, or swell in weight
+- Bubbles flip up from a sliver and inflate into pills with a small spring; buttons squish; stickers pop
+- Props tilt in soft 3D; the camera stays still; sections dissolve through blur
+- End on the wordmark and mark on white
 
 **Prompt**
 
-> Read VIDEO.md and make a campaign video for [product], following `formats.campaign`. Footage: [shots]. The question: [lower-case query]. The answer, line by line: [4 to 6 short lines]. Closing line: [two or three words]. Mark: [your mark].
+> Read VIDEO.md and make a feature video for [product], following `formats.feature`. Features, each with a short phrase and a colour: [3 to 5]. The prop for each: [bubble, button, phone, shapes]. One flourish word: [word]. End: [wordmark].
 
 ---
 
-Source videos: [2026 — Year in Search](https://www.youtube.com/watch?v=iBSXzLx78f4) (Dec 2026) · [Meet the Gemini agent in Google Workspace](https://www.youtube.com/watch?v=PuNNzJUFQGs) (Dec 2026) · [Nano Banana 3 has arrived in Google Pics](https://www.youtube.com/watch?v=P8LZhFWtxlw) (Dec 2026) · [How many ways can you kick a ball?](https://www.youtube.com/watch?v=MfDYRK1pAvA) (Jun 2026) · [The most searched sport](https://www.youtube.com/watch?v=gPx12V4yiIk) (Jun 2026)
+Source videos: [New Android Drop: Tap to share, video maker, 3D emoji](https://www.youtube.com/watch?v=Qc610hdFbno) (Dec 2026) · [A Design Refresh That Looks Fresh, September ’25 Pixel Drop](https://www.youtube.com/watch?v=yPG0LCQF87s) (Sep 2025) · [Introducing: Material 3 Expressive](https://www.youtube.com/watch?v=n17dnMChX14) (May 2025)
