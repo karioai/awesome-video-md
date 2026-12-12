@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/VIDEO.md%20count-7-6e56cf" alt="VIDEO.md count">
+  <img src="https://img.shields.io/badge/VIDEO.md%20count-10-6e56cf" alt="VIDEO.md count">
   <img src="https://img.shields.io/github/last-commit/karioai/awesome-video-md?label=last%20update" alt="Last update">
 </p>
 
@@ -38,6 +38,9 @@ Format: [SPEC.md](SPEC.md)
 | <img src="video-md/notion/preview.gif" width="240"> | **[Notion](video-md/notion/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Notion%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fnotion%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/raycast/preview.gif" width="240"> | **[Raycast](video-md/raycast/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Raycast%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fraycast%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/google/preview.gif" width="240"> | **[Google](video-md/google/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20feature%20video%20for%20my%20product%20in%20the%20Google%20Material%20motion%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fgoogle%2FVIDEO.md%0A%0AMy%20product%20and%20its%20features%3A%20) |
+| <img src="video-md/duolingo/preview.gif" width="240"> | **[Duolingo](video-md/duolingo/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20feature%20explainer%20for%20my%20app%20in%20the%20Duolingo%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fduolingo%2FVIDEO.md%0A%0AMy%20app%20and%20feature%3A%20) |
+| <img src="video-md/3blue1brown/preview.gif" width="240"> | **[3Blue1Brown](video-md/3blue1brown/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20maths%20explainer%20about%20my%20idea%20in%20the%203Blue1Brown%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2F3blue1brown%2FVIDEO.md%0A%0AMy%20idea%3A%20) |
+| <img src="video-md/apple-liquid-glass/preview.gif" width="240"> | **[Apple Liquid Glass](video-md/apple-liquid-glass/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20video%20introducing%20my%20product%27s%20glass%20material%20in%20the%20Apple%20Liquid%20Glass%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fapple-liquid-glass%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 
 [Request a style](../../issues/new?template=request.yml)
 
