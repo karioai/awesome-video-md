@@ -53,7 +53,7 @@ formats:
 
 > Not affiliated with or endorsed by Apple. Apple, Liquid Glass and Apple's typefaces, icons, interface and footage belong to Apple.
 
-Values in `code` refer to the tokens above. These notes cover the videos Apple made to introduce the Liquid Glass material. Apple's other recent videos, such as hardware films and kinetic-type spots, are not described here.
+Values in `code` refer to the tokens above. These notes cover the videos Apple made to introduce the Liquid Glass material. Apple's product films are covered by [Apple](../apple/VIDEO.md), and its kinetic-type spots are not described here.
 
 ## 1. Atmosphere
 
