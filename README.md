@@ -12,7 +12,6 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <img src="https://img.shields.io/badge/VIDEO.md%20count-9-6e56cf" alt="VIDEO.md count">
-  <img src="https://img.shields.io/badge/VIDEO.md%20count-9-6e56cf" alt="VIDEO.md count">
   <img src="https://img.shields.io/github/last-commit/karioai/awesome-video-md?label=last%20update" alt="Last update">
 </p>
 
