@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <img src="https://img.shields.io/badge/VIDEO.md%20count-6-6e56cf" alt="VIDEO.md count">
+  <img src="https://img.shields.io/badge/VIDEO.md%20count-7-6e56cf" alt="VIDEO.md count">
   <img src="https://img.shields.io/github/last-commit/karioai/awesome-video-md?label=last%20update" alt="Last update">
 </p>
 
@@ -37,6 +37,7 @@ Format: [SPEC.md](SPEC.md)
 | <img src="video-md/stripe/preview.gif" width="240"> | **[Stripe](video-md/stripe/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Stripe%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fstripe%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/notion/preview.gif" width="240"> | **[Notion](video-md/notion/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Notion%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fnotion%2FVIDEO.md%0A%0AMy%20product%3A%20) |
 | <img src="video-md/raycast/preview.gif" width="240"> | **[Raycast](video-md/raycast/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20launch%20video%20for%20my%20product%20in%20the%20Raycast%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fraycast%2FVIDEO.md%0A%0AMy%20product%3A%20) |
+| <img src="video-md/hermes/preview.gif" width="240"> | **[Hermès](video-md/hermes/VIDEO.md)** | [Remix in Kario](https://www.karioai.com/app/new?utm_source=github&utm_medium=readme&utm_campaign=awesome-video-md&q=Make%20a%20campaign%20video%20for%20my%20brand%20in%20the%20Herm%C3%A8s%20style.%20Follow%20this%20VIDEO.md%20for%20the%20look%2C%20motion%20and%20pacing%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Fkarioai%2Fawesome-video-md%2Fmain%2Fvideo-md%2Fhermes%2FVIDEO.md%0A%0AMy%20brand%20and%20the%20idea%3A%20) |
 
 [Request a style](../../issues/new?template=request.yml)
 
