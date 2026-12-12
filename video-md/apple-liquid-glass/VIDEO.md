@@ -1,7 +1,7 @@
 ---
 name: Apple Liquid Glass
 spec: video.md/0.2
-summary: How Apple shows its Liquid Glass material on video. Clear capsules and discs of glass float over full-bleed photographs and soft grey studio gradients. The edge of the glass bends the picture behind it, and a bright rim catches the light. The ground holds almost still while the glass slides, swells and splits over it. Macro shots of real water and glass alternate with the interface. Narration is calm and unhurried. The videos end on a pale lilac-white ground.
+summary: How Apple shows its Liquid Glass material on video. Clear glass bars, buttons and sheets float over the app content as it scrolls, bending it at their edges and taking their light or dark tint from whatever passes beneath. The glass behaves like a liquid. A button opens into a menu and flows back into itself, a tab bar shrinks out of the way on scroll, and a small control grows into a full sheet. Close-ups of these moments alternate with macro shots of real water and glass and with a designer speaking to camera. The videos end on a pale lilac-white ground.
 
 color:
   ground-light: "#f5f4f7"          # end card and white studio sets
@@ -27,9 +27,12 @@ glass:
   shadow: soft                     # a soft shadow and caustic glow under objects on the studio gradient
 
 motion:
-  ground_drift_px_s: [2, 10]       # how fast the photograph moves behind the glass (3 shots, 1080p)
-  glass_moves: true                # the glass slides, swells and morphs; the ground holds
-  morph: liquid                    # shapes merge and split like drops
+  content: scrolls                 # app content moves continuously under the glass in interface shots
+  ground_drift_px_s: [2, 10]       # in the standalone close-ups of a control over a photograph, the photograph barely moves (3 shots, 1080p)
+  morph_s: [0.6, 0.8]              # button to menu, menu back to button, button to sheet: a fast start and a long, springy settle
+  minimise: on-scroll              # the tab bar shrinks to a single button and the mini player slides into its row as content scrolls
+  tint: adaptive                   # symbols and glass flip between light and dark as content of the other tone passes beneath
+  sheet_opacity: grows             # a sheet starts see-through and turns solid as it rises
   wordmark: glass-dissolve         # the closing wordmark resolves out of a glassy blur
 
 time:                              # seconds
@@ -57,7 +60,7 @@ Values in `code` refer to the tokens above. These notes cover the videos Apple m
 
 ## 1. Atmosphere
 
-Calm, tactile and precise. The material is the subject, and the video treats it like a physical object: something you could hold up to the light. A designer explains it in a measured voice. The camera goes in close, the backgrounds are beautiful but quiet, and nothing is rushed. Each shot shows one property of the glass: how it bends light, how it lifts what's behind it, how it moves.
+Calm, tactile and precise. The material is the subject, and the video treats it like a physical object: something you could hold up to the light. A designer explains it in a measured voice. The camera goes in close, the backgrounds are beautiful but quiet, and nothing is rushed. Most of the time it is shown working: content scrolling under it, buttons opening into menus, a bar getting out of the way. Each shot shows one behaviour of the glass.
 
 ## 2. Colour & Light
 
@@ -84,13 +87,18 @@ Calm, tactile and precise. The material is the subject, and the video treats it 
 
 | Use | Curve | Duration |
 |---|---|---|
-| Glass over a photograph | the glass slides slowly; the ground holds | the whole shot |
-| Press | the glass swells and settles | short spring |
-| Split and merge | drops neck, separate and rejoin | about a second |
+| Button opens into a menu, menu flows back | fast start, springy settle | `motion.morph_s` |
+| Small control grows into a sheet | fast start, springy settle; the glass turns solid as it grows | `motion.morph_s` |
+| Tab bar minimises | the bar narrows to one button; the mini player slides into its row | on scroll |
+| Content under the glass | continuous scroll | the whole shot |
 | Wordmark | blur clears into the letters | about a second |
 
-- **Hold the ground, move the glass** (`motion.glass_moves`). Behind a control bar the photograph moves only 2 to 10 pixels a second (`motion.ground_drift_px_s`), so the change you see is the lensing at the glass's edge.
-- **Liquid, not mechanical.** Shapes swell when touched, drip, split into smaller drops and merge back (`motion.morph`).
+- **The glass is in use.** In the interface shots the content keeps scrolling underneath (`motion.content`), so the lensing is always moving across the glass's edge.
+- **Controls change shape rather than appear.** A menu grows out of the button that opened it and shrinks back into it, and a sheet grows out of a small control (`motion.morph_s`, measured on three morphs at 29.97 fps).
+- **It gets out of the way.** Scrolling minimises the tab bar to a single button and moves the mini player into the same row (`motion.minimise`).
+- **Tint follows the content.** As a dark picture scrolls under a bar, its symbols turn white, and they turn black again over a light page (`motion.tint`).
+- **Sheets thicken as they rise.** A rising sheet starts see-through and ends solid (`motion.sheet_opacity`).
+- **Still close-ups for the material itself.** In the standalone close-ups of a control over a photograph, the photograph barely moves (`motion.ground_drift_px_s`), so the change you see is the lensing at the edge.
 - **Real water as a reference.** Macro shots of a drop falling into still water, a glass sphere held to the light and water poured into a glass are cut against the interface.
 
 ## 5. Camera & Depth
@@ -107,14 +115,14 @@ Bright architecture or a slow approach, often under music before the first word 
 **B. Glass object**
 A single capsule or disc on `color.ground-dark`, with an icon set into it, turning slowly. A fingertip may press it.
 
-**C. Lensing**
-A control bar or buttons over a full-bleed photograph. The photograph changes under the glass, and the glyphs switch from dark to light as the ground changes.
+**C. Interface in motion**
+A close crop on part of a screen: content scrolls under a tab bar, the bar minimises, a button opens into a menu and flows back, a control grows into a sheet.
 
 **D. Natural reference**
 Macro footage of water and glass that shows the same behaviour.
 
-**E. In the product**
-The material on a device: tab bars, controls, a magnifying loupe over text.
+**E. Lensing close-up**
+A control bar or buttons over a still full-bleed photograph, often with a magnifying loupe over text.
 
 **F. End card**
 A light ground (`color.ground-light`) with the event wordmark resolving out of a blur, or the devices lined up.
@@ -122,8 +130,8 @@ A light ground (`color.ground-light`) with the event wordmark resolving out of a
 ## 7. Do's and Don'ts
 
 **Do**
-- Show the glass over vivid photographs so the lensing reads.
-- Keep the ground still and move the glass.
+- Show the glass working: content scrolling beneath it, controls opening and closing.
+- Let menus and sheets grow out of the control that opened them.
 - Light the glass from above with a thin bright rim.
 - Let shapes behave like liquid when they change.
 - Cut to real water and glass to explain the behaviour.
@@ -136,7 +144,7 @@ A light ground (`color.ground-light`) with the event wordmark resolving out of a
 
 ## 8. Formats & Aspect Ratios
 
-**Landscape** (`formats.landscape`): 16:9 at 29.97 fps. A typical run: an opening (A), glass objects (B) and lensing shots (C) intercut with natural references (D) and the product (E), then the end card (F). Shots run a median of 2.3 seconds in the product video and 6.1 seconds in the developer video (`time.shot_median`).
+**Landscape** (`formats.landscape`): 16:9 at 29.97 fps. A typical run: an opening (A), then the interface in motion (C) intercut with glass objects (B), natural references (D) and lensing close-ups (E), then the end card (F). Shots run a median of 2.3 seconds in the product video and 6.1 seconds in the developer video (`time.shot_median`).
 
 **Sound** (`sound`)
 - A designer narrates at 143 to 144 words a minute.
@@ -151,7 +159,7 @@ These references are 16:9. Glass objects sit centred, and control bars sit acros
 **Quick reference**
 - Clear glass capsules and circles with a thin bright rim and lensing at the edge
 - Full-bleed vivid photographs or a grey studio gradient `#23242d` → `#acadb0` behind
-- The ground holds still; the glass slides, swells, splits and merges
+- Content scrolls beneath; controls open into menus and sheets and flow back
 - Thin line symbols that switch black or white with the ground
 - Calm narration at about 144 words a minute; end on `#f5f4f7`
 
